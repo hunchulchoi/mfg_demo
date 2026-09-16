@@ -129,6 +129,13 @@ class TestWordPressTheme(unittest.TestCase):
         self.assertIn("IntersectionObserver", js)
         self.assertIn("scroll-reveal-title", js)
 
+    def test_gnb_breakpoint_lg(self):
+        """중간 화면(768~1024px)에서 GNB 깨짐 방지 — 데스크톱 내비는 lg부터"""
+        hdr = self._read("header.php")
+        self.assertIn("hidden lg:flex", hdr)
+        self.assertIn("lg:hidden", hdr)
+        self.assertNotIn("hidden md:flex items-center space-x-8", hdr)
+
     def test_helpers_file_no_template_functions(self):
         """헬퍼 함수는 inc/helpers.php에만 — 템플릿 파트 내 function 정의 금지 (이중 로드 방지)"""
         helpers = self._read("inc/helpers.php")

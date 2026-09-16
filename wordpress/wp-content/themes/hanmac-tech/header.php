@@ -67,7 +67,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 				</div>
 			</a>
 
-			<nav class="hidden md:flex items-center space-x-8 text-sm font-semibold text-slate-600" aria-label="주 메뉴">
+			<nav class="hidden lg:flex items-center space-x-8 text-sm font-semibold text-slate-600" aria-label="주 메뉴">
 				<a href="#company" class="hover:text-sky-600 transition spring-btn">회사소개</a>
 				<a href="#technology" class="hover:text-sky-600 transition spring-btn">보유기술·특허</a>
 				<a href="#products" class="hover:text-sky-600 transition spring-btn">제품 카탈로그</a>
@@ -78,13 +78,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 				<a href="#contact" class="hidden sm:inline-flex items-center px-5 py-2.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-sm font-bold shadow-md shadow-sky-600/20 spring-btn">
 					<i class="fa-solid fa-file-signature mr-1.5"></i> 견적 / 도면 문의
 				</a>
-				<button id="mobile-menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false" class="md:hidden p-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition spring-btn">
+				<button id="mobile-menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false" class="lg:hidden p-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition spring-btn">
 					<i class="fa-solid fa-bars text-xl"></i>
 				</button>
 			</div>
 		</div>
 		<!-- Mobile Navigation Drawer -->
-		<div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-2">
+		<div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-2">
 			<a href="#company" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-sky-600">회사소개</a>
 			<a href="#technology" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-sky-600">보유기술·특허</a>
 			<a href="#products" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-sky-600">제품 카탈로그</a>
