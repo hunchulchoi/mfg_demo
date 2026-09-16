@@ -29,12 +29,17 @@ class TestDockerCompose(unittest.TestCase):
         self.assertIn("/var/www/html/wp-content/themes/hanmac-tech", self.text)
 
     def test_db_env(self):
-        """DB 자격증명 환경변수 연결 (wordpress↔db 일치)"""
+        """DB 자격증명은 .env 변수 참조 (wordpress↔db 일치)"""
         for var in ["WORDPRESS_DB_HOST", "WORDPRESS_DB_NAME",
                     "WORDPRESS_DB_USER", "WORDPRESS_DB_PASSWORD"]:
             self.assertIn(var, self.text)
         for var in ["MARIADB_DATABASE", "MARIADB_USER", "MARIADB_PASSWORD", "MARIADB_ROOT_PASSWORD"]:
             self.assertIn(var, self.text)
+        # .env 변수 보간 사용, 자격증명 하드코딩 금지
+        self.assertIn("${DB_NAME}", self.text)
+        self.assertIn("${DB_USER}", self.text)
+        self.assertIn("${DB_PASSWORD}", self.text)
+        self.assertNotIn("localdev_password", self.text)
 
     def test_db_healthcheck_and_depends(self):
         """wordpress가 db healthcheck 후 기동"""

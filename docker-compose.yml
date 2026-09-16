@@ -4,10 +4,10 @@ services:
     container_name: hmt_db
     restart: unless-stopped
     environment:
-      MARIADB_DATABASE: mfg_demo
-      MARIADB_USER: mfg_demo
-      MARIADB_PASSWORD: localdev_password
-      MARIADB_ROOT_PASSWORD: localdev_root_password
+      MARIADB_DATABASE: ${DB_NAME}
+      MARIADB_USER: ${DB_USER}
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-localdev_root_password}
       MARIADB_AUTO_UPGRADE: "1"
     volumes:
       - db_data:/var/lib/mysql
@@ -30,9 +30,9 @@ services:
       - "8090:80"
     environment:
       WORDPRESS_DB_HOST: db:3306
-      WORDPRESS_DB_NAME: mfg_demo
-      WORDPRESS_DB_USER: mfg_demo
-      WORDPRESS_DB_PASSWORD: localdev_password
+      WORDPRESS_DB_NAME: ${DB_NAME}
+      WORDPRESS_DB_USER: ${DB_USER}
+      WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
       WORDPRESS_CONFIG_EXTRA: |
         define('WP_ENVIRONMENT_TYPE', 'local');
         define('FS_METHOD', 'direct');
@@ -52,9 +52,9 @@ services:
         condition: service_started
     environment:
       WORDPRESS_DB_HOST: db:3306
-      WORDPRESS_DB_NAME: mfg_demo
-      WORDPRESS_DB_USER: mfg_demo
-      WORDPRESS_DB_PASSWORD: localdev_password
+      WORDPRESS_DB_NAME: ${DB_NAME}
+      WORDPRESS_DB_USER: ${DB_USER}
+      WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
     volumes:
       - wp_data:/var/www/html
       - ./wordpress/wp-content/themes/hanmac-tech:/var/www/html/wp-content/themes/hanmac-tech:ro
