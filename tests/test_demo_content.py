@@ -133,6 +133,26 @@ class TestDemoContent(unittest.TestCase):
         self.assertIn("title-accent-bar", self.html_text)
         self.assertIn(".scroll-reveal-title.revealed", self.html_text)
 
+    def test_dummy_phone_numbers_all_zeros(self):
+        """가상 데모용 전화번호가 0000 형식으로 안전하게 처리되어야 함"""
+        # 헤더 상단 및 푸터의 대표 전화번호가 031-0000-0000 / FAX 031-0000-0000 이어야 함
+        self.assertIn("031-0000-0000", self.html_text)
+        self.assertIn("TEL: 031-0000-0000", self.html_text)
+        self.assertIn("FAX: 031-0000-0000", self.html_text)
+        # 견적 폼 placeholder 전화번호도 010-0000-0000 이어야 함
+        self.assertIn('placeholder="010-0000-0000"', self.html_text)
+        # 기존 특정 번호들은 모두 제거되어야 함
+        self.assertNotIn("031-355-9400", self.html_text)
+        self.assertNotIn("031-355-9409", self.html_text)
+        self.assertNotIn("010-3841-5928", self.html_text)
+
+        # 문서(03-demo-content-and-seed-data.md) 내 전화번호도 0000 표준화 검증
+        self.assertIn("031-0000-0000", self.doc_text)
+        self.assertIn("010-0000-0000", self.doc_text)
+        self.assertNotIn("010-3841-XXXX", self.doc_text)
+        self.assertNotIn("010-9921-XXXX", self.doc_text)
+        self.assertNotIn("010-5201-XXXX", self.doc_text)
+
 if __name__ == "__main__":
     unittest.main()
 
