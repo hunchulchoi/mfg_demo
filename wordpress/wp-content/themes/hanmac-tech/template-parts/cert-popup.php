@@ -16,9 +16,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 		</button>
 
 		<div class="text-center mb-6">
-			<p class="text-[11px] uppercase tracking-widest text-emerald-600 font-mono font-bold mb-1">
-				<i class="fa-solid fa-certificate mr-1"></i> National Certification
-			</p>
 			<h2 id="cert-popup-title" class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
 				AI기반 하이브리드 자석보일러
 			</h2>
@@ -27,19 +24,19 @@ if ( ! defined( 'ABSPATH' ) ) {
 		</div>
 
 		<div class="grid grid-cols-2 gap-4 mb-6">
-			<!-- NeT: 신기술인증 -->
+			<!-- NeT: 신기술지정 -->
 			<div class="bg-slate-50 rounded-xl border border-teal-200 p-4 text-center spring-btn hover:border-teal-400 transition">
-				<img src="<?php echo esc_url( HMT_URI . '/assets/images/net_cert_badge.png' ); ?>" alt="NeT 신기술인증 마크" class="w-20 h-20 mx-auto mb-3 object-contain" onerror="this.outerHTML='<div class=\'w-20 h-20 mx-auto mb-3 rounded-full bg-gradient-to-tr from-teal-500 to-emerald-500 flex items-center justify-center text-white text-2xl shadow-md\'><i class=\'fa-solid fa-award\'></i></div>'" />
+				<img src="<?php echo esc_url( HMT_URI . '/assets/images/net_cert_badge.png' ); ?>" alt="NeT 신기술지정 마크" class="w-20 h-20 mx-auto mb-3 object-contain" onerror="this.outerHTML='<div class=\'w-20 h-20 mx-auto mb-3 rounded-full bg-gradient-to-tr from-teal-500 to-emerald-500 flex items-center justify-center text-white text-2xl shadow-md\'><i class=\'fa-solid fa-award\'></i></div>'" />
 				<div class="text-sm font-extrabold text-teal-700 font-mono">NeT</div>
-				<div class="text-xs font-bold text-slate-800 mb-1">신기술인증</div>
+				<div class="text-xs font-bold text-slate-800 mb-1">신기술지정</div>
 				<div class="text-[11px] text-slate-500 font-mono">제 2026-1042호</div>
 				<div class="text-[10px] text-slate-400 mt-1">고주파 전자기 유도 AI 제어 열원 기술</div>
 			</div>
-			<!-- NeP: 신제품인증 -->
+			<!-- NeP: 신제품지정 -->
 			<div class="bg-slate-50 rounded-xl border border-amber-200 p-4 text-center spring-btn hover:border-amber-400 transition">
-				<img src="<?php echo esc_url( HMT_URI . '/assets/images/nep_cert_badge.png' ); ?>" alt="NeP 신제품인증 마크" class="w-20 h-20 mx-auto mb-3 object-contain" onerror="this.outerHTML='<div class=\'w-20 h-20 mx-auto mb-3 rounded-full bg-gradient-to-tr from-amber-500 to-orange-500 flex items-center justify-center text-white text-2xl shadow-md\'><i class=\'fa-solid fa-medal\'></i></div>'" />
+				<img src="<?php echo esc_url( HMT_URI . '/assets/images/nep_cert_badge.png' ); ?>" alt="NeP 신제품지정 마크" class="w-20 h-20 mx-auto mb-3 object-contain" onerror="this.outerHTML='<div class=\'w-20 h-20 mx-auto mb-3 rounded-full bg-gradient-to-tr from-amber-500 to-orange-500 flex items-center justify-center text-white text-2xl shadow-md\'><i class=\'fa-solid fa-medal\'></i></div>'" />
 				<div class="text-sm font-extrabold text-amber-700 font-mono">NeP</div>
-				<div class="text-xs font-bold text-slate-800 mb-1">신제품인증</div>
+				<div class="text-xs font-bold text-slate-800 mb-1">신제품지정</div>
 				<div class="text-[11px] text-slate-500 font-mono">제 2026-2087호</div>
 				<div class="text-[10px] text-slate-400 mt-1">HMB 시리즈 하이브리드 자석 보일러</div>
 			</div>
