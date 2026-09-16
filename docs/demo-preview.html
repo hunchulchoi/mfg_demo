@@ -88,18 +88,45 @@
     .spring-btn:active {
       transform: scale(0.97);
     }
-    /* Static modern title accent underline bar */
+    /* Scroll Reveal Title Animation */
+    .scroll-reveal-title {
+      opacity: 0.2;
+      transform: translateY(16px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+    .scroll-reveal-title.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    /* Animated modern title accent underline bar */
     .title-accent-bar {
       display: block;
-      width: 48px;
+      width: 0%;
       height: 3px;
       background: linear-gradient(90deg, #0284c7, #10b981);
       border-radius: 9999px;
       margin-top: 8px;
+      transition: width 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.12s;
+    }
+    .scroll-reveal-title.revealed .title-accent-bar,
+    .title-accent-bar.expanded {
+      width: 56px;
     }
     .text-center .title-accent-bar {
       margin-left: auto;
       margin-right: auto;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .scroll-reveal-title {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      .title-accent-bar {
+        width: 56px !important;
+        transition: none !important;
+      }
     }
   </style>
 </head>
@@ -190,13 +217,13 @@
   </header>
 
   <main>
-  <!-- Hero Section (Light Theme with Factory & Lab Background) -->
+  <!-- Hero Section (Light Theme with Factory & Lab Background at 35% Balanced Tone) -->
   <section class="relative overflow-hidden pt-16 pb-24 border-b border-slate-200">
-    <!-- Factory & Lab Background Image with Balanced Atmosphere (Subtle & Natural) -->
+    <!-- Factory & Lab Background Image with 35% Balanced Intensity -->
     <div class="absolute inset-0 -z-10">
-      <img src="images/hero_factory_lab_bg.jpg" alt="첨단 제조 공장 및 R&D 연구소 전경" class="w-full h-full object-cover object-center filter contrast-[1.08] saturate-[1.10]" />
-      <div class="absolute inset-0 bg-gradient-to-r from-white/94 via-white/86 to-white/60 backdrop-blur-[0.5px]"></div>
-      <div class="absolute inset-0 bg-gradient-to-b from-white/30 via-transparent to-slate-50"></div>
+      <img src="images/hero_factory_lab_bg.jpg" alt="첨단 제조 공장 및 R&D 연구소 전경" class="w-full h-full object-cover object-center opacity-[0.35] filter contrast-[1.05] saturate-[1.05]" />
+      <div class="absolute inset-0 bg-gradient-to-r from-white via-white/80 to-transparent"></div>
+      <div class="absolute inset-0 bg-gradient-to-b from-white/35 via-transparent to-slate-50"></div>
     </div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -274,7 +301,7 @@
   <!-- Core Solutions Section (2대 핵심 축) -->
   <section id="company" class="py-24 bg-white border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+      <div class="scroll-reveal-title text-center max-w-3xl mx-auto mb-16 space-y-3">
         <p class="text-xs uppercase tracking-widest text-sky-600 font-mono font-bold">Two Core Pillars</p>
         <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">30년 전통 강구조물 가공과 미래형 청정 열원</h2>
         <span class="title-accent-bar"></span>
@@ -330,7 +357,7 @@
   <!-- Technology & Patent Section -->
   <section id="technology" class="py-24 bg-slate-50 border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+      <div class="scroll-reveal-title flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
         <div>
           <p class="text-xs uppercase tracking-widest text-teal-600 font-mono font-bold">Patented Technology</p>
           <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight mt-1">7건의 등록 특허와 실증 기술</h2>
@@ -428,7 +455,7 @@
   <!-- Product Catalog Section (Supanova Bento Grid Upgrade) -->
   <section id="products" class="py-24 bg-white border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-2xl mx-auto mb-16">
+      <div class="scroll-reveal-title text-center max-w-2xl mx-auto mb-16">
         <p class="text-xs uppercase tracking-widest text-sky-600 font-mono font-bold">Product Catalog</p>
         <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mt-1">현장 맞춤형 고효율 라인업</h2>
         <span class="title-accent-bar"></span>
@@ -610,7 +637,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         <div class="lg:col-span-6 space-y-6">
-          <div class="space-y-3">
+          <div class="scroll-reveal-title space-y-3">
             <p class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-amber-100 text-amber-900 border border-amber-200">
               <i class="fa-solid fa-shield-halved text-amber-700"></i> 30-Year Heritage in Heavy Steel Structures
             </p>
@@ -672,7 +699,7 @@
   <!-- Lead-Gen Contact Form (Supanova Polish) -->
   <section id="contact" class="py-24 bg-gradient-to-b from-white to-sky-50/50">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center mb-12">
+      <div class="scroll-reveal-title text-center mb-12">
         <p class="text-xs uppercase tracking-widest text-sky-600 font-mono font-bold">Direct Inquiry</p>
         <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mt-1">B2B 맞춤 견적 및 설치 타당성 검토 요청</h2>
         <span class="title-accent-bar"></span>
@@ -817,6 +844,50 @@
           mobileBtn.setAttribute('aria-label', '메뉴 열기');
         });
       });
+    }
+
+    // Robust IntersectionObserver & fallback for scroll-reveal title animations
+    function initScrollReveal() {
+      const titles = document.querySelectorAll('.scroll-reveal-title');
+      if (!titles.length) return;
+
+      const reveal = (el) => {
+        el.classList.add('revealed');
+        const bar = el.querySelector('.title-accent-bar');
+        if (bar) bar.classList.add('expanded');
+      };
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries, obs) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              reveal(entry.target);
+              obs.unobserve(entry.target);
+            }
+          });
+        }, {
+          threshold: 0.05,
+          rootMargin: '0px 0px 50px 0px'
+        });
+
+        titles.forEach(el => {
+          // Immediately reveal if already visible in viewport on initial load or anchor navigation
+          const rect = el.getBoundingClientRect();
+          if (rect.top < window.innerHeight && rect.bottom > 0) {
+            reveal(el);
+          } else {
+            observer.observe(el);
+          }
+        });
+      } else {
+        titles.forEach(reveal);
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initScrollReveal);
+    } else {
+      initScrollReveal();
     }
   </script>
 

@@ -130,8 +130,8 @@
 
 ## 6. 인터랙티브 프리뷰 및 UX 고도화 사양
 
-* **히어로 섹션 시각 강화**: 스마트팩토리 로봇 라인 및 R&D 연구소 배경 이미지에 선명도/대비(`filter contrast-125 saturate-125`)와 우측 슬레이트 틴트 오버레이를 적용하여 기술적 생동감 대폭 강화.
-* **스크롤 반응형 섹션 제목 애니메이션**: IntersectionObserver 기반으로 각 섹션(회사소개, 특허기술, 카탈로그, OEM, 견적문의) 진입 시 제목 부드러운 Slide-up / Fade-in 및 2색 그라디언트 언더라인 바 확장 효과 적용 (`prefers-reduced-motion` 접근성 완벽 지원).
+* **히어로 섹션 35% 균형감 있는 배경 조율**: 스마트팩토리 및 R&D 연구소 실사 배경 이미지를 35% 투명도(`opacity-[0.35]`, `filter contrast-[1.05] saturate-[1.05]`)로 배치하고 부드러운 화이트 그라디언트를 결합하여, 라이트 테마 가독성과 첨단 제조 현장감의 최적 황금비(35%) 구현.
+* **스크롤 반응형 섹션 제목 애니메이션 (`scroll-reveal-title`)**: 5대 핵심 섹션(회사소개 `#company`, 보유기술·특허 `#technology`, 제품 카탈로그 `#products`, 철구조물 OEM `#oem`, 견적문의 `#contact`) 전체에 적용. 지연이나 누락 없이 부드럽게 Slide-up / Fade-in 및 2색 그라디언트 언더라인 바(`.title-accent-bar`)가 동적으로 확장되며, 초기 뷰포트 즉시 노출 검출(`getBoundingClientRect`) 및 `prefers-reduced-motion` 안전 폴백을 완벽 지원.
 * **전 제품군 1-클릭 PDF 안내**: 카탈로그 Bento Grid 내 전 제품 5종에 PDF 다운로드 버튼을 배치하고 클릭 시 `"PDF는 준비 중입니다."` 알림 제공.
 * **시맨틱 마크업 및 접근성**: `<main>` 랜드마크, `<h2>` 정규 계층, 모바일 햄버거 메뉴(`aria-expanded`/`aria-label` 동기화), 견적 폼 전체 `for`-`id` 바인딩 및 파일 첨부 지원.
 

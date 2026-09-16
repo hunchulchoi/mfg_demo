@@ -112,13 +112,26 @@ class TestDemoContent(unittest.TestCase):
         self.assertIn('철구조물 가공 사양서 PDF 다운로드', self.html_text)
         self.assertIn("PDF는 준비 중입니다.", self.html_text)
 
-    def test_hero_balanced_background_and_stable_titles(self):
-        """히어로 배경 대비 밸런스 유지 및 스크롤 인터랙션 제거에 따른 상시 안정적 타이틀 가시성 검증"""
-        self.assertIn("contrast-[1.08]", self.html_text)
-        self.assertIn("saturate-[1.10]", self.html_text)
-        self.assertNotIn("opacity: 0", self.html_text)
-        self.assertNotIn("IntersectionObserver", self.html_text)
+    def test_hero_35_percent_background(self):
+        """히어로 배경의 공장·연구소 실사 이미지가 35% 농도(opacity-[0.35])로 균형감 있게 적용되어야 함"""
+        self.assertIn("images/hero_factory_lab_bg.jpg", self.html_text)
+        self.assertIn("opacity-[0.35]", self.html_text)
+
+    def test_scroll_reveal_title_interaction_across_all_sections(self):
+        """스크롤 시 섹션 제목 인터랙션 효과(scroll-reveal-title)가 5대 핵심 섹션 모두에 적용되고 견고한 옵저버가 동작해야 함"""
+        # 5대 핵심 섹션 모두 scroll-reveal-title 클래스 포함 확인
+        self.assertIn("scroll-reveal-title", self.html_text.split('id="company"')[1].split('</section>')[0])
+        self.assertIn("scroll-reveal-title", self.html_text.split('id="technology"')[1].split('</section>')[0])
+        self.assertIn("scroll-reveal-title", self.html_text.split('id="products"')[1].split('</section>')[0])
+        self.assertIn("scroll-reveal-title", self.html_text.split('id="oem"')[1].split('</section>')[0])
+        self.assertIn("scroll-reveal-title", self.html_text.split('id="contact"')[1].split('</section>')[0])
+
+        # IntersectionObserver 및 안전 fallback, 초기 뷰포트 체크 로직 확인
+        self.assertIn("IntersectionObserver", self.html_text)
+        self.assertIn("initScrollReveal", self.html_text)
+        self.assertIn("getBoundingClientRect", self.html_text)
         self.assertIn("title-accent-bar", self.html_text)
+        self.assertIn(".scroll-reveal-title.revealed", self.html_text)
 
 if __name__ == "__main__":
     unittest.main()
