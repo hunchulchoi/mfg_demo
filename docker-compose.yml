@@ -42,6 +42,28 @@ services:
     networks:
       - hmt_net
 
+  cli:
+    image: wordpress:cli-php8.3
+    container_name: hmt_cli
+    depends_on:
+      db:
+        condition: service_healthy
+      wordpress:
+        condition: service_started
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_NAME: mfg_demo
+      WORDPRESS_DB_USER: mfg_demo
+      WORDPRESS_DB_PASSWORD: localdev_password
+    volumes:
+      - wp_data:/var/www/html
+      - ./wordpress/wp-content/themes/hanmac-tech:/var/www/html/wp-content/themes/hanmac-tech:ro
+    user: "33:33"
+    networks:
+      - hmt_net
+    profiles:
+      - tools
+
 volumes:
   db_data:
   wp_data:
