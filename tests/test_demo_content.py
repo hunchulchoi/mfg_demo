@@ -112,14 +112,18 @@ class TestDemoContent(unittest.TestCase):
         self.assertIn('철구조물 가공 사양서 PDF 다운로드', self.html_text)
         self.assertIn("PDF는 준비 중입니다.", self.html_text)
 
-    def test_scroll_title_effect_and_vivid_hero_bg(self):
-        """히어로 배경의 선명도 강화 및 스크롤 시 섹션 제목 인터랙션 효과(scroll-reveal-title) 검증"""
-        self.assertIn("scroll-reveal-title", self.html_text)
-        self.assertIn("IntersectionObserver", self.html_text)
-        self.assertIn("contrast-", self.html_text)
+    def test_hero_balanced_background_and_stable_titles(self):
+        """히어로 배경 대비 밸런스 유지 및 스크롤 인터랙션 제거에 따른 상시 안정적 타이틀 가시성 검증"""
+        self.assertIn("contrast-[1.08]", self.html_text)
+        self.assertIn("saturate-[1.10]", self.html_text)
+        self.assertNotIn("opacity: 0", self.html_text)
+        self.assertNotIn("IntersectionObserver", self.html_text)
+        self.assertIn("title-accent-bar", self.html_text)
 
 if __name__ == "__main__":
     unittest.main()
+
+
 
 
 
