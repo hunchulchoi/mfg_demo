@@ -88,7 +88,7 @@ h1, h2, h3, h4, .text-balance {
 		inset 0 0 0 6px rgba(216, 189, 106, .75),
 		0 24px 60px -18px rgba(120, 86, 10, .4);
 }
-.cert-frame > *:not(.seal-wrap) {
+.cert-frame > *:not(.seal-wrap):not(.cert-close) {
 	position: relative;
 	z-index: 1;
 }

@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<div id="cert-popup-backdrop" class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm"></div>
 
 	<div class="relative cert-frame rounded-2xl max-w-lg w-full p-6 sm:p-8 max-h-[90vh] overflow-y-auto">
-		<button id="cert_popup_close" type="button" aria-label="팝업 닫기" class="absolute top-2 right-2 w-8 h-8 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition spring-btn z-10">
+		<button id="cert_popup_close" type="button" aria-label="팝업 닫기" class="cert-close absolute top-2 right-2 w-8 h-8 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition spring-btn z-10">
 			<i class="fa-solid fa-xmark text-lg"></i>
 		</button>
 
