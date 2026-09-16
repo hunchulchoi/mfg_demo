@@ -74,12 +74,26 @@ wordpress/wp-content/themes/hanmac-tech/
 3. 테마 활성화 → `after_switch_theme` 훅이 제품 5종·특허 7건 시드 + "메인" 전면 페이지 자동 설정
 4. 견적 문의는 관리자 > 견적 문의 메뉴에서 열람
 
-## 6. 테스트
+## 6. NeT/NeP 인증 레이어 팝업
 
-* `tests/test_wordpress_theme.py` — 19건: 테마 헤더/필수파일/enqueue/CPT/시드/템플릿파트/폼핸들러/데모 패리티/JS/이미지 + 리뷰 회귀(helpers 분리, pdf_url, 폼 보안, capability/화이트리스트, flagship 배지)
-* 기존 `test_demo_content.py` 17건 포함 전체 36건 통과
+* `template-parts/cert-popup.php` — 전면 페이지 로드 시 표시되는 모달 레이어
+  * "AI기반 하이브리드 자석보일러" + NeT(신기술지정)/NeP(신제품지정) 카드
+  * 상장 스타일 데코: 금박 씰(왼쪽 워터마크) + 진홍 메달 리본 + 이중 금테 프레임 + 대각 코너 장식
+* 인증 마크: **공식 도안 사용** — NET `netmark.or.kr`, NEP `nepmark.or.kr` 공식 이미지 (`net_cert_badge.png`, `nep_cert_badge.png`)
+* 인증번호 `제2026-1042호`/`제2026-2087호`는 가상 — "데모용 가상 데이터" 고지 포함
+* 동작: `localStorage hmt_cert_dismissed` 당일 스킵, "오늘 하루 보지 않기" 체크박스, X/닫기/배경/ESC 닫기, 스크롤 잠금
 
-## 7. 한계 및 후속 과제
+## 7. 테스트
+
+* `tests/test_wordpress_theme.py` — 테마 헤더/필수파일/enqueue/CPT/시드/템플릿파트/폼핸들러/데모 패리티/JS/이미지 + 리뷰 회귀 + 팝업(레이어/공식 마크/상장 데코/GNB lg 브레이크포인트)
+* 전체 45건 통과
+
+## 8. 반응형
+
+* GNB: `lg`(1024px) 이상에서만 데스크톱 내비 노출 — 768~1024px은 햄버거 드로어 (중간 화면 겹침 방지)
+* 스크롤 제목 리빌: blur+slide-up+자간 settle + 내부 줄 스태거, `prefers-reduced-motion` 대응
+
+## 9. 한계 및 후속 과제
 
 * Tailwind CDN은 데모용 — 운영 전환 시 사전 컴파일 또는 Kadence 블록 스타일로 대체 권장
 * 파일 첨부는 `wp_handle_upload` 로컬 저장 — 운영 시 Fluent Forms 연동 또는 스토리지 분리 검토
