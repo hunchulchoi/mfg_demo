@@ -21,6 +21,10 @@ $inquiry_state = isset( $_GET['inquiry'] ) ? sanitize_key( wp_unslash( $_GET['in
 			<div class="mb-6 p-4 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-semibold">
 				<i class="fa-solid fa-circle-check mr-1.5"></i> 견적 신청이 정상 접수되었습니다. 담당 엔지니어가 확인 후 회신드립니다.
 			</div>
+			<?php elseif ( 'ratelimit' === $inquiry_state ) : ?>
+			<div class="mb-6 p-4 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-sm font-semibold">
+				<i class="fa-solid fa-clock mr-1.5"></i> 요청이 너무 많습니다. 잠시 후 다시 시도해주세요.
+			</div>
 			<?php elseif ( 'error' === $inquiry_state ) : ?>
 			<div class="mb-6 p-4 rounded-lg bg-rose-50 border border-rose-200 text-rose-800 text-sm font-semibold">
 				<i class="fa-solid fa-circle-exclamation mr-1.5"></i> 필수 항목을 확인해주세요. 접수에 실패했습니다.

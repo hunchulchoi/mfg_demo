@@ -33,7 +33,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-slate-800 pt-6 flex flex-col sm:flex-row justify-between items-center text-[11px] text-slate-500">
 			<div>© <?php echo esc_html( gmdate( 'Y' ) ); ?> Hanmac Technology Co., Ltd. All Rights Reserved.</div>
 			<div class="mt-2 sm:mt-0 space-x-4">
+				<?php if ( get_privacy_policy_url() ) : ?>
 				<a href="<?php echo esc_url( get_privacy_policy_url() ); ?>" class="hover:text-slate-300">개인정보처리방침</a>
+				<?php endif; ?>
 				<a href="#" class="hover:text-slate-300">이용약관</a>
 			</div>
 		</div>

@@ -129,6 +129,49 @@ class TestWordPressTheme(unittest.TestCase):
         self.assertIn("IntersectionObserver", js)
         self.assertIn("scroll-reveal-title", js)
 
+    def test_helpers_file_no_template_functions(self):
+        """헬퍼 함수는 inc/helpers.php에만 — 템플릿 파트 내 function 정의 금지 (이중 로드 방지)"""
+        helpers = self._read("inc/helpers.php")
+        self.assertIn("hmt_spec_pairs", helpers)
+        self.assertIn("hmt_product_image", helpers)
+        self.assertIn("hmt_accent_classes", helpers)
+        for tpl in (self.theme / "template-parts").glob("*.php"):
+            self.assertNotIn("function hmt_", tpl.read_text(encoding="utf-8"), tpl.name)
+
+    def test_pdf_catalog_url_field(self):
+        """공고「카탈로그 업로드」요건: 제품별 PDF URL 메타 + 프론트 링크 렌더링"""
+        cpt = self._read("inc/cpt.php")
+        self.assertIn("pdf_url", cpt)
+        tpl = self._read("template-parts/products.php")
+        self.assertIn("hmt_pdf_url", tpl)
+        self.assertIn('target="_blank"', tpl)
+
+    def test_form_security_hardening(self):
+        """견적 폼: 30MB 서버 강제, IP 레이트리밋, 첨부는 attachment로 저장"""
+        fh = self._read("inc/form-handler.php")
+        self.assertIn("HMT_MAX_UPLOAD_BYTES", fh)
+        self.assertIn("get_transient", fh)
+        self.assertIn("media_handle_upload", fh)
+        self.assertIn("upload_mimes", fh)
+        self.assertIn("! $post_id || is_wp_error( $post_id )", fh)
+
+    def test_save_meta_capability_and_whitelist(self):
+        """메타 저장 시 capability 검사 + layout/accent 화이트리스트"""
+        cpt = self._read("inc/cpt.php")
+        self.assertIn("current_user_can", cpt)
+        self.assertIn("in_array", cpt)
+        self.assertIn("'text'", cpt)
+
+    def test_flagship_badge_parity(self):
+        """Flagship 카드: 리본(Best Seller)과 칩(공장 공정·플랜트 표준) 이중 배지 패리티"""
+        seed = self._read("inc/seed.php")
+        self.assertIn("Best Seller", seed)
+        self.assertIn("공장 공정·플랜트 표준", seed)
+        tpl = self._read("template-parts/products.php")
+        self.assertIn("hmt_ribbon", tpl)
+        self.assertIn("hmt_badge_tone", tpl)
+        self.assertIn("'text' === $layout", tpl)
+
     def test_images_copied(self):
         """테마 assets/images에 데모 이미지 4종 복사"""
         for img in ["hero_factory_lab_bg.jpg", "hybrid_boiler_hero.jpg",

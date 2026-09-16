@@ -69,7 +69,7 @@ function hmt_register_post_types() {
 	);
 
 	// Product meta.
-	foreach ( array( 'model', 'tagline', 'badge', 'cta_label', 'pdf_label', 'layout', 'accent', 'spec_lines' ) as $key ) {
+	foreach ( array( 'model', 'tagline', 'badge', 'badge_tone', 'ribbon', 'cta_label', 'pdf_label', 'pdf_url', 'layout', 'accent', 'spec_lines' ) as $key ) {
 		register_post_meta( 'hmt_product', 'hmt_' . $key, array( 'type' => 'string', 'single' => true, 'sanitize_callback' => 'sanitize_textarea_field', 'show_in_rest' => false ) );
 	}
 	// Patent meta.
@@ -102,13 +102,24 @@ function hmt_product_meta_box( $post ) {
 	<style>.hmt-row{margin-bottom:10px}.hmt-row label{display:inline-block;width:140px;font-weight:600}.hmt-row input,.hmt-row select,.hmt-row textarea{width:70%}</style>
 	<div class="hmt-row"><label for="hmt_model">모델명</label><input type="text" id="hmt_model" name="hmt_model" value="<?php echo esc_attr( $v( 'model' ) ); ?>" placeholder="HMB-300I"></div>
 	<div class="hmt-row"><label for="hmt_tagline">슬로건/한줄 설명</label><input type="text" id="hmt_tagline" name="hmt_tagline" value="<?php echo esc_attr( $v( 'tagline' ) ); ?>"></div>
-	<div class="hmt-row"><label for="hmt_badge">뱃지 라벨</label><input type="text" id="hmt_badge" name="hmt_badge" value="<?php echo esc_attr( $v( 'badge' ) ); ?>" placeholder="Best Seller"></div>
+	<div class="hmt-row"><label for="hmt_badge">뱃지 라벨 (칩)</label><input type="text" id="hmt_badge" name="hmt_badge" value="<?php echo esc_attr( $v( 'badge' ) ); ?>" placeholder="공장 공정·플랜트 표준"></div>
+	<div class="hmt-row"><label for="hmt_badge_tone">뱃지 칩 컬러</label>
+		<select id="hmt_badge_tone" name="hmt_badge_tone">
+			<?php
+			foreach ( array( 'sky' => 'Sky', 'teal' => 'Teal', 'emerald' => 'Emerald', 'amber' => 'Amber' ) as $opt => $label ) {
+				printf( '<option value="%s"%s>%s</option>', esc_attr( $opt ), selected( $v( 'badge_tone' ), $opt, false ), esc_html( $label ) );
+			}
+			?>
+		</select>
+	</div>
+	<div class="hmt-row"><label for="hmt_ribbon">리본 라벨 (flagship 우상단)</label><input type="text" id="hmt_ribbon" name="hmt_ribbon" value="<?php echo esc_attr( $v( 'ribbon' ) ); ?>" placeholder="Best Seller"></div>
 	<div class="hmt-row"><label for="hmt_cta_label">CTA 버튼 라벨</label><input type="text" id="hmt_cta_label" name="hmt_cta_label" value="<?php echo esc_attr( $v( 'cta_label' ) ); ?>" placeholder="상세 견적 문의"></div>
 	<div class="hmt-row"><label for="hmt_pdf_label">PDF 버튼 aria/타이틀</label><input type="text" id="hmt_pdf_label" name="hmt_pdf_label" value="<?php echo esc_attr( $v( 'pdf_label' ) ); ?>" placeholder="HMB-300I 제품 카탈로그 PDF 다운로드"></div>
+	<div class="hmt-row"><label for="hmt_pdf_url">PDF 카탈로그 URL</label><input type="url" id="hmt_pdf_url" name="hmt_pdf_url" value="<?php echo esc_attr( $v( 'pdf_url' ) ); ?>" placeholder="미디어 라이브러리 PDF 주소 붙여넣기"></div>
 	<div class="hmt-row"><label for="hmt_layout">카드 레이아웃</label>
 		<select id="hmt_layout" name="hmt_layout">
 			<?php
-			foreach ( array( 'flagship' => 'Flagship (7열 대형)', 'secondary' => 'Secondary (5열)', 'card' => 'Card (4열)' ) as $opt => $label ) {
+			foreach ( array( 'flagship' => 'Flagship (7열 대형)', 'secondary' => 'Secondary (5열)', 'card' => 'Card (4열 이미지)', 'text' => 'Text (4열 텍스트)' ) as $opt => $label ) {
 				printf( '<option value="%s"%s>%s</option>', esc_attr( $opt ), selected( $v( 'layout' ), $opt, false ), esc_html( $label ) );
 			}
 			?>
@@ -153,11 +164,13 @@ function hmt_inquiry_meta_box( $post ) {
 	);
 	echo '<table class="widefat striped"><tbody>';
 	foreach ( $fields as $key => $label ) {
-		printf(
-			'<tr><th style="width:140px">%s</th><td>%s</td></tr>',
-			esc_html( $label ),
-			esc_html( get_post_meta( $post->ID, 'hmt_' . $key, true ) )
-		);
+		$value = get_post_meta( $post->ID, 'hmt_' . $key, true );
+		if ( 'file' === $key && $value ) {
+			$value = '<a href="' . esc_url( $value ) . '" target="_blank" rel="noopener">' . esc_html( basename( (string) wp_parse_url( $value, PHP_URL_PATH ) ) ) . '</a>';
+			printf( '<tr><th style="width:140px">%s</th><td>%s</td></tr>', esc_html( $label ), wp_kses_post( $value ) );
+		} else {
+			printf( '<tr><th style="width:140px">%s</th><td>%s</td></tr>', esc_html( $label ), esc_html( $value ) );
+		}
 	}
 	echo '</tbody></table>';
 }
@@ -167,14 +180,30 @@ function hmt_save_meta( $post_id, $post ) {
 	if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
 		return;
 	}
+	if ( ! current_user_can( 'edit_post', $post_id ) ) {
+		return;
+	}
 	if ( 'hmt_product' === $post->post_type ) {
 		if ( ! isset( $_POST['hmt_product_nonce'] ) || ! wp_verify_nonce( sanitize_key( $_POST['hmt_product_nonce'] ), 'hmt_product_meta' ) ) {
 			return;
 		}
-		foreach ( array( 'model', 'tagline', 'badge', 'cta_label', 'pdf_label', 'layout', 'accent', 'spec_lines' ) as $key ) {
-			if ( isset( $_POST[ 'hmt_' . $key ] ) ) {
-				update_post_meta( $post_id, 'hmt_' . $key, sanitize_textarea_field( wp_unslash( $_POST[ 'hmt_' . $key ] ) ) );
+		$whitelist = array(
+			'layout'     => array( 'flagship', 'secondary', 'card', 'text' ),
+			'accent'     => array( 'sky', 'teal', 'amber' ),
+			'badge_tone' => array( 'sky', 'teal', 'emerald', 'amber' ),
+		);
+		foreach ( array( 'model', 'tagline', 'badge', 'badge_tone', 'ribbon', 'cta_label', 'pdf_label', 'pdf_url', 'layout', 'accent', 'spec_lines' ) as $key ) {
+			if ( ! isset( $_POST[ 'hmt_' . $key ] ) ) {
+				continue;
 			}
+			$value = sanitize_textarea_field( wp_unslash( $_POST[ 'hmt_' . $key ] ) );
+			if ( 'pdf_url' === $key ) {
+				$value = esc_url_raw( $value );
+			}
+			if ( isset( $whitelist[ $key ] ) && ! in_array( $value, $whitelist[ $key ], true ) ) {
+				$value = 'layout' === $key ? 'card' : 'sky';
+			}
+			update_post_meta( $post_id, 'hmt_' . $key, $value );
 		}
 	} elseif ( 'hmt_patent' === $post->post_type ) {
 		if ( ! isset( $_POST['hmt_patent_nonce'] ) || ! wp_verify_nonce( sanitize_key( $_POST['hmt_patent_nonce'] ), 'hmt_patent_meta' ) ) {
@@ -189,17 +218,5 @@ function hmt_save_meta( $post_id, $post ) {
 }
 
 /**
- * Parse "label|value" spec lines into array pairs.
+ * hmt_spec_pairs / hmt_product_image / hmt_accent_classes live in inc/helpers.php.
  */
-function hmt_spec_pairs( $raw ) {
-	$pairs = array();
-	foreach ( preg_split( '/\r\n|\r|\n/', (string) $raw ) as $line ) {
-		$line = trim( $line );
-		if ( '' === $line || false === strpos( $line, '|' ) ) {
-			continue;
-		}
-		list( $label, $value ) = array_map( 'trim', explode( '|', $line, 2 ) );
-		$pairs[] = array( $label, $value );
-	}
-	return $pairs;
-}

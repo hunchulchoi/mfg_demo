@@ -23,7 +23,7 @@ function hmt_seed_demo_content() {
 					'menu_order'   => $i,
 				)
 			);
-			if ( is_wp_error( $post_id ) ) {
+			if ( ! $post_id || is_wp_error( $post_id ) ) {
 				continue;
 			}
 			foreach ( $p['meta'] as $key => $value ) {
@@ -43,7 +43,7 @@ function hmt_seed_demo_content() {
 					'menu_order'   => $i,
 				)
 			);
-			if ( is_wp_error( $post_id ) ) {
+			if ( ! $post_id || is_wp_error( $post_id ) ) {
 				continue;
 			}
 			update_post_meta( $post_id, 'hmt_reg_no', $p['reg_no'] );
@@ -81,6 +81,8 @@ function hmt_demo_products() {
 				'model'      => 'HMB-300I',
 				'tagline'    => '도장 라인, 부품 세척, 식품 가공 등 105℃ 고온 온수를 연속 공급하는 무화염 산업용 열원 설비',
 				'badge'      => '공장 공정·플랜트 표준',
+				'badge_tone' => 'sky',
+				'ribbon'     => 'Best Seller',
 				'cta_label'  => '상세 견적 문의',
 				'pdf_label'  => 'HMB-300I 제품 카탈로그 PDF 다운로드',
 				'layout'     => 'flagship',
@@ -95,6 +97,7 @@ function hmt_demo_products() {
 				'model'      => 'HMB-100S',
 				'tagline'    => '면세 등유 대비 난방비 45% 절감, 시설하우스 및 상업시설 최적화',
 				'badge'      => '스마트팜 추천',
+				'badge_tone' => 'emerald',
 				'cta_label'  => '견적 요청하기',
 				'pdf_label'  => 'HMB-100S 제품 카탈로그 PDF 다운로드',
 				'layout'     => 'secondary',
@@ -111,7 +114,7 @@ function hmt_demo_products() {
 				'badge'      => '지역난방·대단지',
 				'cta_label'  => '맞춤 사양 설계 문의',
 				'pdf_label'  => 'HMB-500X 제품 사양서 PDF 다운로드',
-				'layout'     => 'card',
+				'layout'     => 'text',
 				'accent'     => 'sky',
 				'spec_lines' => "출수 온도|120 ℃ 고압\n특허 연동|10-2601934",
 			),

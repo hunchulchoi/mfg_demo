@@ -1,0 +1,72 @@
+# [구현] demo-preview.html → 워드프레스 변환 (Kadence 차일드 테마)
+
+## 1. 개요
+
+* **소스**: `docs/demo-preview.html` (895라인 단일 HTML 데모 프리뷰)
+* **산출물**: `wordpress/wp-content/themes/hanmac-tech/` — Kadence WP 차일드 테마
+* **선정 근거**: `02-tech-stack-wordpress.md` 조합 1 (Kadence + 블록 기반, 소스코드 납품 용이)
+* **요구 반영**: 공고의 "소스코드 원본 납품" 및 "고객사 직접 제품 스펙 수정" 조건 → CPT + 네이티브 메타박스로 구현 (ACF 없이도 동작)
+
+## 2. 테마 구조
+
+```
+wordpress/wp-content/themes/hanmac-tech/
+├── style.css                  # 차일드 테마 헤더 (Template: kadence)
+├── functions.php              # 자산 enqueue (Tailwind CDN, Pretendard, FA, main.js)
+├── index.php                  # 폴백 템플릿
+├── front-page.php             # 랜딩 6섹션 조합
+├── header.php                 # 데모 배너 + 인증 마키 + GNB + 모바일 드로어
+├── footer.php                 # 회사 정보 푸터
+├── inc/
+│   ├── cpt.php                # hmt_product / hmt_patent / hmt_inquiry CPT + 메타박스
+│   ├── seed.php               # 테마 활성화 시 데모 시드 (제품 5, 특허 7, 전면 페이지 설정)
+│   └── form-handler.php       # admin-post 견적 폼 처리 (nonce → CPT 저장 → 메일 → 리다이렉트)
+├── template-parts/
+│   ├── hero.php               # 히어로 (35% 배경 이미지, 지표 카드)
+│   ├── pillars.php            # 2대 핵심축 (#company)
+│   ├── technology.php         # 특허 3스텝 + CPT 루프 테이블 (#technology)
+│   ├── products.php           # 제품 벤토 그리드 CPT 루프 (#products)
+│   ├── oem.php                # 철구조물 OEM (#oem)
+│   └── contact.php            # 견적 폼 → admin-post.php (#contact)
+└── assets/
+    ├── css/theme.css          # scroll-reveal, marquee, accent-bar (demo-preview 이관)
+    ├── js/main.js             # 모바일 메뉴, IntersectionObserver, 파일 업로드 라벨
+    └── images/                # 데모 실사 이미지 4종
+```
+
+## 3. 데이터 모델 (관리자 편집 가능)
+
+| CPT | 관리자 메뉴 | 메타 필드 |
+| :--- | :--- | :--- |
+| `hmt_product` | 제품 관리 | model, tagline, badge, cta_label, pdf_label, layout(flagship/secondary/card), accent(sky/teal/amber), spec_lines(`라벨\|값` 줄 단위) |
+| `hmt_patent` | 특허/인증 관리 | reg_no(등록번호), applied_models(적용 모델) |
+| `hmt_inquiry` | 견적 문의 | product_type, environment, capacity, company, contact_person, phone, message, file |
+
+* 제품 카드 레이아웃은 `hmt_layout` 메타로 벤토 그리드 내 위치/형태 결정
+* 대표이미지(썸네일) → 카드 상단 사진, 미지정 시 accent 컬러별 기본 이미지 폴백
+* 견적 폼: `admin_post_hmt_quote` 핸들러 → nonce 검증 → `hmt_inquiry` 비공개 글 저장 → 관리자 메일 → `#contact` 리다이렉트(성공/실패 배너)
+
+## 4. 데모 프리뷰와의 패리티
+
+* 섹션 6개(히어로/2축/특허/제품/OEM/견적) + 상단 마키 + 데모 배너 + 푸터 동일 이관
+* Tailwind CDN 동일 설정(brand/energy 컬러, tinted shadow, Pretendard) 유지
+* scroll-reveal-title IntersectionObserver, 모바일 드로어, 파일 업로드 라벨 JS 이관
+* 가상 전화번호 0000 표준화 유지 (031-0000-0000, 010-0000-0000)
+
+## 5. 설치 방법
+
+1. Kadence 테마 설치 (`wp theme install kadence` 또는 관리자 > 테마)
+2. `hanmac-tech` 폴더를 `wp-content/themes/`에 복사
+3. 테마 활성화 → `after_switch_theme` 훅이 제품 5종·특허 7건 시드 + "메인" 전면 페이지 자동 설정
+4. 견적 문의는 관리자 > 견적 문의 메뉴에서 열람
+
+## 6. 테스트
+
+* `tests/test_wordpress_theme.py` — 14건: 테마 헤더/필수파일/enqueue/CPT/시드/템플릿파트/폼핸들러/데모 패리티/JS/이미지
+* 기존 `test_demo_content.py` 17건 포함 전체 31건 통과
+
+## 7. 한계 및 후속 과제
+
+* Tailwind CDN은 데모용 — 운영 전환 시 사전 컴파일 또는 Kadence 블록 스타일로 대체 권장
+* 파일 첨부는 `wp_handle_upload` 로컬 저장 — 운영 시 Fluent Forms 연동 또는 스토리지 분리 검토
+* PHP lint 미실행 (로컬 PHP CLI 없음) — 실서버 배포 시 `php -l` 검증 필요
