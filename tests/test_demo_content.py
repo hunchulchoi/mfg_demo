@@ -51,5 +51,11 @@ class TestDemoContent(unittest.TestCase):
         self.assertIn("bg-slate-50", self.html_text)
         self.assertNotIn("bg-slate-950 text-slate-100", self.html_text)
 
+    def test_product_images_included(self):
+        """생동감 있는 제품 및 공장 실사 이미지가 포함되어야 함"""
+        self.assertIn("images/hybrid_boiler_hero.jpg", self.html_text)
+        self.assertIn("images/bldc_motor_product.jpg", self.html_text)
+        self.assertIn("images/heavy_steel_oem.jpg", self.html_text)
+
 if __name__ == "__main__":
     unittest.main()
