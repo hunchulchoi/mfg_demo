@@ -46,5 +46,10 @@ class TestDemoContent(unittest.TestCase):
         self.assertIn("데모용 페이지", self.html_text)
         self.assertIn("가상의 데이터", self.html_text)
 
+    def test_light_theme_applied(self):
+        """라이트 테마의 기본 바디 클래스(bg-slate-50 text-slate-800 등)가 적용되어야 함"""
+        self.assertIn("bg-slate-50", self.html_text)
+        self.assertNotIn("bg-slate-950 text-slate-100", self.html_text)
+
 if __name__ == "__main__":
     unittest.main()

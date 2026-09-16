@@ -23,156 +23,140 @@
               400: '#34d399',
               500: '#10b981',
               600: '#059669',
-            },
-            slate: {
-              850: '#151f32',
-              900: '#0f172a',
-              950: '#080d1a',
             }
           }
         }
       }
     }
   </script>
-  <style>
-    .glass-card {
-      background: rgba(255, 255, 255, 0.03);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    .tech-glow {
-      box-shadow: 0 0 50px -10px rgba(2, 132, 199, 0.25);
-    }
-  </style>
 </head>
-<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-brand-500 selection:text-white">
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-sky-500 selection:text-white">
 
   <!-- Demo Notice Banner -->
-  <div class="bg-gradient-to-r from-amber-500/20 via-orange-500/20 to-amber-500/20 border-b border-amber-500/40 px-4 py-2 text-center text-xs text-amber-200">
+  <div class="bg-amber-50 border-b border-amber-200 px-4 py-2.5 text-center text-xs text-amber-900">
     <div class="max-w-7xl mx-auto flex items-center justify-center gap-2 flex-wrap font-medium">
-      <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/30 text-amber-300 border border-amber-500/50">
-        <i class="fa-solid fa-triangle-exclamation mr-1"></i> DEMO PREVIEW
+      <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-amber-200/80 text-amber-950 border border-amber-300">
+        <i class="fa-solid fa-triangle-exclamation mr-1 text-amber-700"></i> DEMO PREVIEW
       </span>
       <span>본 화면은 웹사이트 구조 및 UX 검토를 위한 <strong>데모용 페이지</strong>입니다. 표시된 기업명, 제품 스펙, 특허 번호, 납품 실적은 실제 데이터가 아닌 <strong>가상의 데이터</strong>입니다.</span>
     </div>
   </div>
 
   <!-- Top Trust Bar -->
-  <div class="bg-slate-900 border-b border-slate-800/80 text-xs py-2 px-4 sm:px-8">
+  <div class="bg-slate-100 border-b border-slate-200 text-xs py-2 px-4 sm:px-8">
     <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
-      <div class="flex items-center space-x-4 text-slate-400">
-        <span class="flex items-center text-amber-400 font-medium"><i class="fa-solid fa-award mr-1.5"></i> 현대엔지니어링 1차 협력사</span>
-        <span class="hidden md:inline">|</span>
-        <span class="hidden md:flex items-center"><i class="fa-solid fa-certificate mr-1.5 text-sky-400"></i> 화성시 지정 뿌리기업</span>
-        <span class="hidden lg:inline">|</span>
-        <span class="hidden lg:flex items-center"><i class="fa-solid fa-microscope mr-1.5 text-energy-400"></i> 기업부설연구소 보유</span>
+      <div class="flex items-center space-x-4 text-slate-600">
+        <span class="flex items-center text-amber-700 font-bold"><i class="fa-solid fa-award mr-1.5 text-amber-600"></i> 현대엔지니어링 1차 협력사</span>
+        <span class="hidden md:inline text-slate-300">|</span>
+        <span class="hidden md:flex items-center font-medium"><i class="fa-solid fa-certificate mr-1.5 text-sky-600"></i> 화성시 지정 뿌리기업</span>
+        <span class="hidden lg:inline text-slate-300">|</span>
+        <span class="hidden lg:flex items-center font-medium"><i class="fa-solid fa-microscope mr-1.5 text-emerald-600"></i> 기업부설연구소 보유</span>
       </div>
-      <div class="flex items-center space-x-3 text-slate-400">
-        <span class="font-medium text-slate-300">대표전화: 031-355-9400</span>
-        <span>|</span>
-        <a href="#contact" class="text-sky-400 hover:text-sky-300 transition">온라인 견적문의 <i class="fa-solid fa-arrow-right text-[10px]"></i></a>
+      <div class="flex items-center space-x-3 text-slate-600">
+        <span class="font-medium text-slate-700"><i class="fa-solid fa-phone mr-1 text-slate-400"></i> 031-355-9400</span>
+        <span class="text-slate-300">|</span>
+        <a href="#contact" class="text-sky-600 hover:text-sky-700 font-semibold transition">온라인 견적문의 <i class="fa-solid fa-arrow-right text-[10px]"></i></a>
       </div>
     </div>
   </div>
 
   <!-- Main GNB -->
-  <header class="sticky top-0 z-50 bg-slate-950/80 backdrop-blur-md border-b border-slate-800">
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between">
       <div class="flex items-center space-x-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-energy-500 flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-brand-500/20">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-600 to-teal-500 flex items-center justify-center text-white font-bold text-xl shadow-md shadow-sky-500/20">
           <i class="fa-solid fa-bolt-lightning"></i>
         </div>
         <div>
-          <div class="text-lg font-black tracking-tight text-white flex items-center gap-2">
-            한맥테크놀로지 <span class="text-[10px] font-semibold tracking-widest px-2 py-0.5 rounded bg-brand-900/80 text-sky-300 border border-brand-700/50">EST. 1994</span>
+          <div class="text-lg font-black tracking-tight text-slate-900 flex items-center gap-2">
+            한맥테크놀로지 <span class="text-[10px] font-semibold tracking-widest px-2 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200">EST. 1994</span>
           </div>
-          <div class="text-[11px] text-slate-400 tracking-wider uppercase font-mono">HANMAC TECH CO., LTD.</div>
+          <div class="text-[11px] text-slate-500 tracking-wider uppercase font-mono">HANMAC TECH CO., LTD.</div>
         </div>
       </div>
 
-      <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-300">
-        <a href="#company" class="hover:text-white transition">회사소개</a>
-        <a href="#technology" class="hover:text-white transition">보유기술·특허</a>
-        <a href="#products" class="hover:text-white transition">제품 카탈로그</a>
-        <a href="#oem" class="hover:text-white transition">철구조물 OEM</a>
+      <nav class="hidden md:flex items-center space-x-8 text-sm font-semibold text-slate-600">
+        <a href="#company" class="hover:text-sky-600 transition">회사소개</a>
+        <a href="#technology" class="hover:text-sky-600 transition">보유기술·특허</a>
+        <a href="#products" class="hover:text-sky-600 transition">제품 카탈로그</a>
+        <a href="#oem" class="hover:text-sky-600 transition">철구조물 OEM</a>
       </nav>
 
       <div class="flex items-center space-x-3">
-        <a href="#contact" class="px-5 py-2.5 rounded-lg bg-gradient-to-r from-sky-500 to-brand-600 hover:from-sky-400 hover:to-brand-500 text-white text-sm font-semibold shadow-lg shadow-sky-500/20 transition transform hover:-translate-y-0.5">
+        <a href="#contact" class="px-5 py-2.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-sm font-semibold shadow-md shadow-sky-600/20 transition transform hover:-translate-y-0.5">
           <i class="fa-solid fa-file-signature mr-1.5"></i> 견적 / 도면 문의
         </a>
       </div>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="relative overflow-hidden pt-16 pb-24 border-b border-slate-800/60">
-    <div class="absolute inset-0 -z-10 bg-[radial-gradient(45rem_50rem_at_top,theme(colors.brand.900),theme(colors.slate.950))] opacity-70"></div>
+  <!-- Hero Section (Light Theme) -->
+  <section class="relative overflow-hidden pt-16 pb-20 bg-gradient-to-b from-white via-sky-50/40 to-slate-50 border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         <div class="lg:col-span-7 space-y-6">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-sky-950/80 text-sky-300 border border-sky-800/60">
-            <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span> 30년 제조 노하우와 특허 전자기 유도 열원의 결합
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-sky-100 text-sky-800 border border-sky-200">
+            <span class="w-2 h-2 rounded-full bg-sky-600 animate-pulse"></span> 30년 제조 노하우와 특허 전자기 유도 열원의 결합
           </div>
-          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+          <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-slate-900 leading-tight">
             화석연료 없는 클린 에너지,<br/>
-            <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-teal-300 to-energy-400">하이브리드 자석 보일러</span>의 표준
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-600 via-teal-600 to-emerald-600">하이브리드 자석 보일러</span>의 표준
           </h1>
-          <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
-            현대엔지니어링 1차 협력사의 정밀 제조 품질로 완성한 초고효율 마그네틱 발열 시스템. 기존 등유·가스 대비 <strong>에너지 비용을 최대 45% 절감</strong>하고 무화염·무배출 친환경 환경을 구축합니다.
+          <p class="text-slate-600 text-base sm:text-lg leading-relaxed max-w-2xl font-normal">
+            현대엔지니어링 1차 협력사의 정밀 제조 품질로 완성한 초고효율 마그네틱 발열 시스템. 기존 등유·가스 대비 <strong>에너지 비용을 최대 45% 절감</strong>하고 무화염·무배출 친환경 사업장을 구축합니다.
           </p>
 
-          <!-- Key Metrics -->
+          <!-- Key Metrics Cards -->
           <div class="grid grid-cols-3 gap-4 pt-2">
-            <div class="glass-card p-4 rounded-xl">
-              <div class="text-2xl sm:text-3xl font-extrabold text-sky-400 font-mono">45%↓</div>
-              <div class="text-xs text-slate-400 mt-1">난방/온수 연료비 절감</div>
+            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+              <div class="text-2xl sm:text-3xl font-extrabold text-sky-600 font-mono">45%↓</div>
+              <div class="text-xs text-slate-500 mt-1 font-medium">난방/온수 연료비 절감</div>
             </div>
-            <div class="glass-card p-4 rounded-xl">
-              <div class="text-2xl sm:text-3xl font-extrabold text-teal-400 font-mono">98.4%</div>
-              <div class="text-xs text-slate-400 mt-1">열교환 실증 효율</div>
+            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+              <div class="text-2xl sm:text-3xl font-extrabold text-teal-600 font-mono">98.4%</div>
+              <div class="text-xs text-slate-500 mt-1 font-medium">열교환 실증 효율</div>
             </div>
-            <div class="glass-card p-4 rounded-xl">
-              <div class="text-2xl sm:text-3xl font-extrabold text-amber-400 font-mono">7건</div>
-              <div class="text-xs text-slate-400 mt-1">등록 특허 기술력</div>
+            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+              <div class="text-2xl sm:text-3xl font-extrabold text-amber-600 font-mono">7건</div>
+              <div class="text-xs text-slate-500 mt-1 font-medium">등록 특허 기술력</div>
             </div>
           </div>
 
           <div class="flex flex-wrap gap-4 pt-4">
-            <a href="#products" class="px-6 py-3 rounded-lg bg-sky-500 hover:bg-sky-400 text-white font-semibold text-sm transition shadow-lg shadow-sky-500/25 flex items-center">
+            <a href="#products" class="px-6 py-3 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-semibold text-sm transition shadow-md shadow-sky-600/20 flex items-center">
               <i class="fa-solid fa-list-check mr-2"></i> 제품 카탈로그 보기
             </a>
-            <a href="#contact" class="px-6 py-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-sm border border-slate-700 transition flex items-center">
-              <i class="fa-solid fa-calculator mr-2 text-sky-400"></i> 에너지 절감액 시뮬레이션
+            <a href="#contact" class="px-6 py-3 rounded-lg bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm border border-slate-300 transition shadow-sm flex items-center">
+              <i class="fa-solid fa-calculator mr-2 text-sky-600"></i> 에너지 절감액 시뮬레이션
             </a>
           </div>
         </div>
 
         <!-- Hero 3D Card Visual -->
         <div class="lg:col-span-5">
-          <div class="relative mx-auto max-w-md rounded-2xl glass-card p-6 tech-glow border border-sky-500/30">
-            <div class="flex justify-between items-center border-b border-slate-800 pb-3 mb-4 text-xs">
-              <span class="text-sky-400 font-mono font-bold flex items-center"><i class="fa-solid fa-circle text-[8px] text-energy-400 mr-2 animate-ping"></i> SYSTEM STATUS: RUNNING</span>
-              <span class="text-slate-500 font-mono">HMB-100S HYBRID</span>
+          <div class="relative mx-auto max-w-md rounded-2xl bg-white p-6 border border-sky-200 shadow-xl">
+            <div class="flex justify-between items-center border-b border-slate-100 pb-3 mb-4 text-xs">
+              <span class="text-sky-600 font-mono font-bold flex items-center"><i class="fa-solid fa-circle text-[8px] text-emerald-500 mr-2 animate-ping"></i> SYSTEM STATUS: RUNNING</span>
+              <span class="text-slate-400 font-mono font-semibold">HMB-100S HYBRID</span>
             </div>
-            <div class="aspect-video bg-slate-900 rounded-lg flex flex-col items-center justify-center p-4 border border-slate-800 text-center relative overflow-hidden">
-              <i class="fa-solid fa-gears text-6xl text-sky-500/30 mb-2"></i>
-              <div class="text-sm font-semibold text-white">차세대 마그네틱 인덕션 열원기</div>
-              <div class="text-xs text-slate-400 mt-1">무화염 전자기 유도 발열 & BLDC 무단변속</div>
-              <div class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-sky-500/20 text-[10px] text-sky-300 font-mono">KC / ISO9001</div>
+            <div class="aspect-video bg-slate-100 rounded-lg flex flex-col items-center justify-center p-4 border border-slate-200 text-center relative overflow-hidden">
+              <i class="fa-solid fa-gears text-6xl text-sky-600/30 mb-2"></i>
+              <div class="text-sm font-bold text-slate-800">차세대 마그네틱 인덕션 열원기</div>
+              <div class="text-xs text-slate-500 mt-1">무화염 전자기 유도 발열 & BLDC 무단변속</div>
+              <div class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-sky-100 text-[10px] text-sky-800 font-mono font-bold border border-sky-200">KC / ISO9001</div>
             </div>
             <div class="mt-4 space-y-2 text-xs">
-              <div class="flex justify-between py-1 border-b border-slate-800/60 text-slate-400">
+              <div class="flex justify-between py-1.5 border-b border-slate-100 text-slate-600">
                 <span>정격 출력 용량</span>
-                <span class="text-white font-mono font-semibold">100,000 kcal/h</span>
+                <span class="text-slate-900 font-mono font-bold">100,000 kcal/h</span>
               </div>
-              <div class="flex justify-between py-1 border-b border-slate-800/60 text-slate-400">
+              <div class="flex justify-between py-1.5 border-b border-slate-100 text-slate-600">
                 <span>동작 방식</span>
-                <span class="text-teal-400 font-medium">영구자석 유도 가열 + BLDC 제어</span>
+                <span class="text-teal-700 font-semibold">영구자석 유도 가열 + BLDC 제어</span>
               </div>
-              <div class="flex justify-between py-1 text-slate-400">
+              <div class="flex justify-between py-1.5 text-slate-600">
                 <span>추천 적용 분야</span>
-                <span class="text-white">스마트팜 온실, 상업시설, 기숙사</span>
+                <span class="text-slate-900 font-medium">스마트팜 온실, 상업시설, 기숙사</span>
               </div>
             </div>
           </div>
@@ -182,53 +166,53 @@
   </section>
 
   <!-- Core Solutions Section (2대 핵심 축) -->
-  <section id="company" class="py-20 border-b border-slate-800">
+  <section id="company" class="py-20 bg-white border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-8">
       <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
-        <h2 class="text-xs uppercase tracking-widest text-sky-400 font-mono font-bold">Two Core Pillars</h2>
-        <h3 class="text-3xl font-extrabold text-white tracking-tight">30년 전통의 강구조물 OEM과 미래형 청정 열원</h3>
-        <p class="text-slate-400 text-sm sm:text-base">
+        <h2 class="text-xs uppercase tracking-widest text-sky-600 font-mono font-bold">Two Core Pillars</h2>
+        <h3 class="text-3xl font-extrabold text-slate-900 tracking-tight">30년 전통의 강구조물 OEM과 미래형 청정 열원</h3>
+        <p class="text-slate-600 text-sm sm:text-base">
           철저한 대기업 1차 협력사 품질 관리(QC) 시스템을 바탕으로, 전통 제조업과 친환경 에너지 기술의 시너지를 창출합니다.
         </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
         <!-- Pillar 1 -->
-        <div class="glass-card rounded-2xl p-8 border border-sky-500/20 hover:border-sky-500/40 transition group">
-          <div class="w-12 h-12 rounded-xl bg-sky-500/10 text-sky-400 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition">
+        <div class="bg-slate-50 rounded-2xl p-8 border border-sky-200 hover:border-sky-400 hover:shadow-lg transition group">
+          <div class="w-12 h-12 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition shadow-sm">
             <i class="fa-solid fa-fire-burner"></i>
           </div>
-          <div class="text-xs font-mono text-sky-400 font-semibold uppercase mb-1">Clean Energy Solution</div>
-          <h4 class="text-xl font-bold text-white mb-3">하이브리드 자석 보일러 & BLDC 모터</h4>
-          <p class="text-slate-400 text-sm leading-relaxed mb-6">
+          <div class="text-xs font-mono text-sky-600 font-bold uppercase mb-1">Clean Energy Solution</div>
+          <h4 class="text-xl font-bold text-slate-900 mb-3">하이브리드 자석 보일러 & BLDC 모터</h4>
+          <p class="text-slate-600 text-sm leading-relaxed mb-6">
             기름이나 가스를 태우지 않는 전자기 유도 무화염 가열 원천 특허를 적용했습니다. 탄소 배출이 전혀 없으며, 초고효율 BLDC 인버터 제어로 에너지 비용을 드라마틱하게 절감합니다.
           </p>
-          <ul class="space-y-2 text-xs text-slate-300 mb-6">
-            <li class="flex items-center"><i class="fa-solid fa-check text-sky-400 mr-2"></i> 화재·폭발 위험 제로(0%)의 무화염 안전 설계</li>
-            <li class="flex items-center"><i class="fa-solid fa-check text-sky-400 mr-2"></i> 스마트팜·공장·호텔 등 대용량 온수/난방 최적화</li>
-            <li class="flex items-center"><i class="fa-solid fa-check text-sky-400 mr-2"></i> 실시간 IoT 원격 제어 및 모바일 이상 진단 탑재</li>
+          <ul class="space-y-2.5 text-xs text-slate-700 mb-6 font-medium">
+            <li class="flex items-center"><i class="fa-solid fa-check-circle text-sky-600 mr-2"></i> 화재·폭발 위험 제로(0%)의 무화염 안전 설계</li>
+            <li class="flex items-center"><i class="fa-solid fa-check-circle text-sky-600 mr-2"></i> 스마트팜·공장·호텔 등 대용량 온수/난방 최적화</li>
+            <li class="flex items-center"><i class="fa-solid fa-check-circle text-sky-600 mr-2"></i> 실시간 IoT 원격 제어 및 모바일 이상 진단 탑재</li>
           </ul>
-          <a href="#products" class="text-sky-400 hover:text-sky-300 text-xs font-semibold inline-flex items-center">
+          <a href="#products" class="text-sky-600 hover:text-sky-700 text-xs font-bold inline-flex items-center">
             보일러 및 모터 라인업 상세 보기 <i class="fa-solid fa-arrow-right ml-1.5"></i>
           </a>
         </div>
 
         <!-- Pillar 2 -->
-        <div class="glass-card rounded-2xl p-8 border border-slate-700/50 hover:border-slate-500 transition group">
-          <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition">
+        <div class="bg-slate-50 rounded-2xl p-8 border border-amber-200 hover:border-amber-400 hover:shadow-lg transition group">
+          <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition shadow-sm">
             <i class="fa-solid fa-industry"></i>
           </div>
-          <div class="text-xs font-mono text-amber-400 font-semibold uppercase mb-1">Precision Manufacturing</div>
-          <h4 class="text-xl font-bold text-white mb-3">대형 플랜트 철구조물 OEM 가공</h4>
-          <p class="text-slate-400 text-sm leading-relaxed mb-6">
+          <div class="text-xs font-mono text-amber-700 font-bold uppercase mb-1">Precision Manufacturing</div>
+          <h4 class="text-xl font-bold text-slate-900 mb-3">대형 플랜트 철구조물 OEM 가공</h4>
+          <p class="text-slate-600 text-sm leading-relaxed mb-6">
             30년 이상 현대엔지니어링 1차 협력사로 축적한 대형 강구조물, 파이프랙, 모듈러 프레임 제작 노하우. 20kW 파이버 레이저 및 자동 용접 라인으로 무결점 품질을 보증합니다.
           </p>
-          <ul class="space-y-2 text-xs text-slate-300 mb-6">
-            <li class="flex items-center"><i class="fa-solid fa-check text-amber-400 mr-2"></i> 현대엔지니어링 등 국내 유수 건설·플랜트 1차 납품</li>
-            <li class="flex items-center"><i class="fa-solid fa-check text-amber-400 mr-2"></i> ISO 9001 품질 관리 체계 및 전수 비파괴검사(NDT)</li>
-            <li class="flex items-center"><i class="fa-solid fa-check text-amber-400 mr-2"></i> 월 500톤 이상의 대형 철구조물 제작 케파 보유</li>
+          <ul class="space-y-2.5 text-xs text-slate-700 mb-6 font-medium">
+            <li class="flex items-center"><i class="fa-solid fa-check-circle text-amber-600 mr-2"></i> 현대엔지니어링 등 국내 유수 건설·플랜트 1차 납품</li>
+            <li class="flex items-center"><i class="fa-solid fa-check-circle text-amber-600 mr-2"></i> ISO 9001 품질 관리 체계 및 전수 비파괴검사(NDT)</li>
+            <li class="flex items-center"><i class="fa-solid fa-check-circle text-amber-600 mr-2"></i> 월 500톤 이상의 대형 철구조물 제작 케파 보유</li>
           </ul>
-          <a href="#oem" class="text-amber-400 hover:text-amber-300 text-xs font-semibold inline-flex items-center">
+          <a href="#oem" class="text-amber-700 hover:text-amber-800 text-xs font-bold inline-flex items-center">
             OEM 가공 설비 및 납품 실적 확인 <i class="fa-solid fa-arrow-right ml-1.5"></i>
           </a>
         </div>
@@ -237,94 +221,94 @@
   </section>
 
   <!-- Technology & Patent Section -->
-  <section id="technology" class="py-20 bg-slate-900/50 border-b border-slate-800">
+  <section id="technology" class="py-20 bg-slate-50 border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-8">
       <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
         <div>
-          <h2 class="text-xs uppercase tracking-widest text-teal-400 font-mono font-bold">Patented Technology</h2>
-          <h3 class="text-3xl font-extrabold text-white tracking-tight mt-1">7건의 등록 특허와 R&D 검증 기술</h3>
+          <h2 class="text-xs uppercase tracking-widest text-teal-600 font-mono font-bold">Patented Technology</h2>
+          <h3 class="text-3xl font-extrabold text-slate-900 tracking-tight mt-1">7건의 등록 특허와 R&D 검증 기술</h3>
         </div>
-        <div class="text-xs text-slate-400 font-mono">화성시 뿌리기업 | 기업부설연구소 제2019114282호</div>
+        <div class="text-xs text-slate-500 font-mono font-medium">화성시 뿌리기업 | 기업부설연구소 제2019114282호</div>
       </div>
 
       <!-- 3-Step Principle Diagram -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-        <div class="bg-slate-950 p-6 rounded-xl border border-slate-800">
-          <div class="text-sky-400 font-mono text-xs font-bold mb-2">STEP 01</div>
-          <div class="text-base font-bold text-white mb-2">고주파 자기장 유도 형성</div>
-          <p class="text-xs text-slate-400 leading-relaxed">
+        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+          <div class="text-sky-600 font-mono text-xs font-bold mb-2">STEP 01</div>
+          <div class="text-base font-bold text-slate-900 mb-2">고주파 자기장 유도 형성</div>
+          <p class="text-xs text-slate-600 leading-relaxed">
             특허 배열된 영구자석과 고주파 유도 코일이 강력한 전자기장을 발생시켜 자성 발열 챔버 내부로 집중 전달합니다.
           </p>
         </div>
-        <div class="bg-slate-950 p-6 rounded-xl border border-slate-800">
-          <div class="text-teal-400 font-mono text-xs font-bold mb-2">STEP 02</div>
-          <div class="text-base font-bold text-white mb-2">분자 마찰 기반 초고속 발열</div>
-          <p class="text-xs text-slate-400 leading-relaxed">
+        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+          <div class="text-teal-600 font-mono text-xs font-bold mb-2">STEP 02</div>
+          <div class="text-base font-bold text-slate-900 mb-2">분자 마찰 기반 초고속 발열</div>
+          <p class="text-xs text-slate-600 leading-relaxed">
             전자기 유도에 의한 분자 진동 마찰열로 열매체를 손실 없이 급속 가열하며, 버너나 연소실 없는 100% 무화염 발열을 실현합니다.
           </p>
         </div>
-        <div class="bg-slate-950 p-6 rounded-xl border border-slate-800">
-          <div class="text-energy-400 font-mono text-xs font-bold mb-2">STEP 03</div>
-          <div class="text-base font-bold text-white mb-2">BLDC 무단변속 & 스마트 순환</div>
-          <p class="text-xs text-slate-400 leading-relaxed">
+        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+          <div class="text-emerald-600 font-mono text-xs font-bold mb-2">STEP 03</div>
+          <div class="text-base font-bold text-slate-900 mb-2">BLDC 무단변속 & 스마트 순환</div>
+          <p class="text-xs text-slate-600 leading-relaxed">
             부하에 따라 회전수를 정밀 제어하는 BLDC 모터와 다채널 AI 센서가 최적 온도를 일정하게 유지하고 잉여 전력을 차단합니다.
           </p>
         </div>
       </div>
 
       <!-- Patent Table/List (7 Patents Complete) -->
-      <div class="bg-slate-950 rounded-xl border border-slate-800 overflow-hidden">
-        <div class="p-4 bg-slate-900 border-b border-slate-800 text-xs font-bold text-slate-300 flex justify-between items-center">
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-4 bg-slate-100 border-b border-slate-200 text-xs font-bold text-slate-700 flex justify-between items-center">
           <span>주요 등록 특허 목록 (특허청 공식 등록 7건 전체)</span>
-          <span class="text-sky-400 font-mono text-[11px]">특허청 정식 등록증 보유</span>
+          <span class="text-sky-700 font-mono text-[11px] font-semibold">특허청 정식 등록증 보유</span>
         </div>
-        <div class="divide-y divide-slate-800/80 text-xs">
-          <div class="p-4 flex flex-col sm:flex-row justify-between sm:items-center gap-2 hover:bg-slate-900/40 transition">
+        <div class="divide-y divide-slate-100 text-xs">
+          <div class="p-4 flex flex-col sm:flex-row justify-between sm:items-center gap-2 hover:bg-sky-50/50 transition">
             <div>
-              <span class="font-mono text-sky-400 font-semibold mr-2">[특허 10-2412891]</span>
-              <span class="font-semibold text-white">고주파 전자기 유도 방식의 고효율 자석 보일러 열교환기</span>
+              <span class="font-mono text-sky-700 font-bold mr-2">[특허 10-2412891]</span>
+              <span class="font-semibold text-slate-900">고주파 전자기 유도 방식의 고효율 자석 보일러 열교환기</span>
             </div>
             <span class="text-slate-500 font-mono text-[11px]">적용: HMB-100S, 300I</span>
           </div>
-          <div class="p-4 flex flex-col sm:flex-row justify-between sm:items-center gap-2 hover:bg-slate-900/40 transition">
+          <div class="p-4 flex flex-col sm:flex-row justify-between sm:items-center gap-2 hover:bg-sky-50/50 transition">
             <div>
-              <span class="font-mono text-sky-400 font-semibold mr-2">[특허 10-2384912]</span>
-              <span class="font-semibold text-white">자성체 회전 마찰열 증폭 메커니즘 및 열매체 순환 구조</span>
+              <span class="font-mono text-sky-700 font-bold mr-2">[특허 10-2384912]</span>
+              <span class="font-semibold text-slate-900">자성체 회전 마찰열 증폭 메커니즘 및 열매체 순환 구조</span>
             </div>
             <span class="text-slate-500 font-mono text-[11px]">적용: HMB-300I, 500X</span>
           </div>
-          <div class="p-4 flex flex-col sm:flex-row justify-between sm:items-center gap-2 hover:bg-slate-900/40 transition">
+          <div class="p-4 flex flex-col sm:flex-row justify-between sm:items-center gap-2 hover:bg-sky-50/50 transition">
             <div>
-              <span class="font-mono text-sky-400 font-semibold mr-2">[특허 10-2519302]</span>
-              <span class="font-semibold text-white">지능형 BLDC 모터 기반 마그네틱 보일러 무단 변속 제어 시스템</span>
+              <span class="font-mono text-sky-700 font-bold mr-2">[특허 10-2519302]</span>
+              <span class="font-semibold text-slate-900">지능형 BLDC 모터 기반 마그네틱 보일러 무단 변속 제어 시스템</span>
             </div>
             <span class="text-slate-500 font-mono text-[11px]">적용: HMD-750, 3700</span>
           </div>
-          <div class="p-4 flex flex-col sm:flex-row justify-between sm:items-center gap-2 hover:bg-slate-900/40 transition">
+          <div class="p-4 flex flex-col sm:flex-row justify-between sm:items-center gap-2 hover:bg-sky-50/50 transition">
             <div>
-              <span class="font-mono text-sky-400 font-semibold mr-2">[특허 10-2294819]</span>
-              <span class="font-semibold text-white">산업용 자석 보일러의 스케일 방지 및 슬러지 자동 배출 밸브</span>
+              <span class="font-mono text-sky-700 font-bold mr-2">[특허 10-2294819]</span>
+              <span class="font-semibold text-slate-900">산업용 자석 보일러의 스케일 방지 및 슬러지 자동 배출 밸브</span>
             </div>
             <span class="text-slate-500 font-mono text-[11px]">적용: HMB 전 라인업</span>
           </div>
-          <div class="p-4 flex flex-col sm:flex-row justify-between sm:items-center gap-2 hover:bg-slate-900/40 transition">
+          <div class="p-4 flex flex-col sm:flex-row justify-between sm:items-center gap-2 hover:bg-sky-50/50 transition">
             <div>
-              <span class="font-mono text-sky-400 font-semibold mr-2">[특허 10-2184920]</span>
-              <span class="font-semibold text-white">대형 플랜트용 모듈러 철구조물 고강도 3축 접합 브래킷</span>
+              <span class="font-mono text-sky-700 font-bold mr-2">[특허 10-2184920]</span>
+              <span class="font-semibold text-slate-900">대형 플랜트용 모듈러 철구조물 고강도 3축 접합 브래킷</span>
             </div>
             <span class="text-slate-500 font-mono text-[11px]">적용: HMO-STEEL 플랜트</span>
           </div>
-          <div class="p-4 flex flex-col sm:flex-row justify-between sm:items-center gap-2 hover:bg-slate-900/40 transition">
+          <div class="p-4 flex flex-col sm:flex-row justify-between sm:items-center gap-2 hover:bg-sky-50/50 transition">
             <div>
-              <span class="font-mono text-sky-400 font-semibold mr-2">[특허 10-2601934]</span>
-              <span class="font-semibold text-white">AI 센서 기반 다채널 온도 예측 및 원격 과열 방지 안전 시스템</span>
+              <span class="font-mono text-sky-700 font-bold mr-2">[특허 10-2601934]</span>
+              <span class="font-semibold text-slate-900">AI 센서 기반 다채널 온도 예측 및 원격 과열 방지 안전 시스템</span>
             </div>
             <span class="text-slate-500 font-mono text-[11px]">적용: HMB-500X 대형 열원</span>
           </div>
-          <div class="p-4 flex flex-col sm:flex-row justify-between sm:items-center gap-2 hover:bg-slate-900/40 transition">
+          <div class="p-4 flex flex-col sm:flex-row justify-between sm:items-center gap-2 hover:bg-sky-50/50 transition">
             <div>
-              <span class="font-mono text-sky-400 font-semibold mr-2">[특허 10-2648192]</span>
-              <span class="font-semibold text-white">스마트팜 시설하우스용 하이브리드 지열-자석 복합 열원 제어기</span>
+              <span class="font-mono text-sky-700 font-bold mr-2">[특허 10-2648192]</span>
+              <span class="font-semibold text-slate-900">스마트팜 시설하우스용 하이브리드 지열-자석 복합 열원 제어기</span>
             </div>
             <span class="text-slate-500 font-mono text-[11px]">적용: HMB-100S 스마트팜</span>
           </div>
@@ -334,247 +318,247 @@
   </section>
 
   <!-- Product Catalog Section (6 Products Complete) -->
-  <section id="products" class="py-20 border-b border-slate-800">
+  <section id="products" class="py-20 bg-white border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-8">
       <div class="text-center max-w-2xl mx-auto mb-16">
-        <h2 class="text-xs uppercase tracking-widest text-sky-400 font-mono font-bold">Product Catalog</h2>
-        <h3 class="text-3xl font-extrabold text-white tracking-tight mt-1">현장 맞춤형 고효율 라인업</h3>
-        <p class="text-slate-400 text-sm mt-2">상업 시설부터 대단지 스마트팜, 대형 플랜트까지 완벽하게 대응합니다.</p>
+        <h2 class="text-xs uppercase tracking-widest text-sky-600 font-mono font-bold">Product Catalog</h2>
+        <h3 class="text-3xl font-extrabold text-slate-900 tracking-tight mt-1">현장 맞춤형 고효율 라인업</h3>
+        <p class="text-slate-600 text-sm mt-2">상업 시설부터 대단지 스마트팜, 대형 플랜트까지 완벽하게 대응합니다.</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
         <!-- Product 1 -->
-        <div class="glass-card rounded-2xl overflow-hidden border border-slate-800 hover:border-sky-500/50 transition flex flex-col justify-between">
+        <div class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-lg hover:border-sky-300 transition flex flex-col justify-between">
           <div class="p-6">
             <div class="flex justify-between items-start mb-4">
-              <span class="px-2.5 py-1 rounded bg-sky-950 text-sky-400 font-mono text-xs font-bold border border-sky-800">HMB-100S</span>
-              <span class="text-[11px] text-energy-400 font-medium"><i class="fa-solid fa-leaf mr-1"></i> 스마트팜 추천</span>
+              <span class="px-2.5 py-1 rounded bg-sky-50 text-sky-700 font-mono text-xs font-bold border border-sky-200">HMB-100S</span>
+              <span class="text-[11px] text-emerald-700 font-semibold"><i class="fa-solid fa-leaf mr-1 text-emerald-600"></i> 스마트팜 추천</span>
             </div>
-            <h4 class="text-lg font-bold text-white mb-1">상업·스마트팜용 자석 보일러</h4>
-            <p class="text-xs text-slate-400 mb-6">기존 등유 대비 45% 연료비 절감, 100,000 kcal/h</p>
+            <h4 class="text-lg font-bold text-slate-900 mb-1">상업·스마트팜용 자석 보일러</h4>
+            <p class="text-xs text-slate-500 mb-6">기존 등유 대비 45% 연료비 절감, 100,000 kcal/h</p>
 
-            <div class="space-y-2.5 text-xs text-slate-300 bg-slate-900/60 p-4 rounded-xl border border-slate-800 mb-6 font-mono">
+            <div class="space-y-2.5 text-xs text-slate-700 bg-slate-50 p-4 rounded-xl border border-slate-200 mb-6 font-mono">
               <div class="flex justify-between">
-                <span class="text-slate-400">정격 용량</span>
-                <span class="text-white font-bold">100,000 kcal/h</span>
+                <span class="text-slate-500">정격 용량</span>
+                <span class="text-slate-900 font-bold">100,000 kcal/h</span>
               </div>
               <div class="flex justify-between">
-                <span class="text-slate-400">소비 전력</span>
-                <span class="text-white">28 kW (3상 380V)</span>
+                <span class="text-slate-500">소비 전력</span>
+                <span class="text-slate-900">28 kW (3상 380V)</span>
               </div>
               <div class="flex justify-between">
-                <span class="text-slate-400">최고 출수 온도</span>
-                <span class="text-teal-300">85 ℃</span>
+                <span class="text-slate-500">최고 출수 온도</span>
+                <span class="text-teal-700 font-semibold">85 ℃</span>
               </div>
               <div class="flex justify-between">
-                <span class="text-slate-400">열효율</span>
-                <span class="text-energy-400 font-bold">98.4%</span>
+                <span class="text-slate-500">열효율</span>
+                <span class="text-emerald-600 font-bold">98.4%</span>
               </div>
             </div>
           </div>
-          <div class="p-6 pt-0 border-t border-slate-800/60 flex items-center justify-between gap-2 mt-auto">
-            <a href="#contact" class="flex-1 py-2 text-center rounded-lg bg-sky-500/10 hover:bg-sky-500/20 text-sky-400 font-semibold text-xs border border-sky-500/30 transition">
+          <div class="p-6 pt-0 border-t border-slate-100 flex items-center justify-between gap-2 mt-auto">
+            <a href="#contact" class="flex-1 py-2.5 text-center rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-700 font-bold text-xs border border-sky-200 transition">
               견적 문의
             </a>
-            <button class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs border border-slate-700 transition" title="카탈로그 PDF">
+            <button class="px-3.5 py-2.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs border border-slate-200 transition" title="카탈로그 PDF">
               <i class="fa-solid fa-download"></i> PDF
             </button>
           </div>
         </div>
 
         <!-- Product 2 -->
-        <div class="glass-card rounded-2xl overflow-hidden border border-sky-500/30 hover:border-sky-500/60 transition flex flex-col justify-between relative">
-          <div class="absolute top-0 right-0 bg-sky-500 text-slate-950 font-black text-[10px] uppercase tracking-wider px-3 py-1 rounded-bl-lg">
+        <div class="bg-white rounded-2xl overflow-hidden border border-sky-300 shadow-md hover:shadow-xl transition flex flex-col justify-between relative">
+          <div class="absolute top-0 right-0 bg-sky-600 text-white font-bold text-[10px] uppercase tracking-wider px-3 py-1 rounded-bl-lg shadow-sm">
             Best Seller
           </div>
           <div class="p-6">
             <div class="flex justify-between items-start mb-4">
-              <span class="px-2.5 py-1 rounded bg-sky-950 text-sky-400 font-mono text-xs font-bold border border-sky-800">HMB-300I</span>
-              <span class="text-[11px] text-sky-400 font-medium"><i class="fa-solid fa-industry mr-1"></i> 산업용 플랜트</span>
+              <span class="px-2.5 py-1 rounded bg-sky-50 text-sky-700 font-mono text-xs font-bold border border-sky-200">HMB-300I</span>
+              <span class="text-[11px] text-sky-700 font-semibold"><i class="fa-solid fa-industry mr-1 text-sky-600"></i> 산업용 플랜트</span>
             </div>
-            <h4 class="text-lg font-bold text-white mb-1">산업용 하이브리드 자석 보일러</h4>
-            <p class="text-xs text-slate-400 mb-6">도장/세척/화학 공정 온열 공급, 300,000 kcal/h</p>
+            <h4 class="text-lg font-bold text-slate-900 mb-1">산업용 하이브리드 자석 보일러</h4>
+            <p class="text-xs text-slate-500 mb-6">도장/세척/화학 공정 온열 공급, 300,000 kcal/h</p>
 
-            <div class="space-y-2.5 text-xs text-slate-300 bg-slate-900/60 p-4 rounded-xl border border-slate-800 mb-6 font-mono">
+            <div class="space-y-2.5 text-xs text-slate-700 bg-slate-50 p-4 rounded-xl border border-slate-200 mb-6 font-mono">
               <div class="flex justify-between">
-                <span class="text-slate-400">정격 용량</span>
-                <span class="text-white font-bold">300,000 kcal/h</span>
+                <span class="text-slate-500">정격 용량</span>
+                <span class="text-slate-900 font-bold">300,000 kcal/h</span>
               </div>
               <div class="flex justify-between">
-                <span class="text-slate-400">소비 전력</span>
-                <span class="text-white">82 kW (3상 380V/440V)</span>
+                <span class="text-slate-500">소비 전력</span>
+                <span class="text-slate-900">82 kW (3상 380V/440V)</span>
               </div>
               <div class="flex justify-between">
-                <span class="text-slate-400">최고 출수 온도</span>
-                <span class="text-teal-300">105 ℃ (고온수)</span>
+                <span class="text-slate-500">최고 출수 온도</span>
+                <span class="text-teal-700 font-semibold">105 ℃ (고온수)</span>
               </div>
               <div class="flex justify-between">
-                <span class="text-slate-400">압력용기 면제</span>
-                <span class="text-amber-400 font-semibold">인허가 불필요 규격</span>
+                <span class="text-slate-500">압력용기 면제</span>
+                <span class="text-amber-700 font-bold">인허가 불필요 규격</span>
               </div>
             </div>
           </div>
-          <div class="p-6 pt-0 border-t border-slate-800/60 flex items-center justify-between gap-2 mt-auto">
-            <a href="#contact" class="flex-1 py-2 text-center rounded-lg bg-sky-500 hover:bg-sky-400 text-white font-semibold text-xs transition shadow-md shadow-sky-500/20">
+          <div class="p-6 pt-0 border-t border-slate-100 flex items-center justify-between gap-2 mt-auto">
+            <a href="#contact" class="flex-1 py-2.5 text-center rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs transition shadow-sm">
               견적 문의
             </a>
-            <button class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs border border-slate-700 transition" title="카탈로그 PDF">
+            <button class="px-3.5 py-2.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs border border-slate-200 transition" title="카탈로그 PDF">
               <i class="fa-solid fa-download"></i> PDF
             </button>
           </div>
         </div>
 
         <!-- Product 3 -->
-        <div class="glass-card rounded-2xl overflow-hidden border border-slate-800 hover:border-purple-500/50 transition flex flex-col justify-between">
+        <div class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-lg hover:border-purple-300 transition flex flex-col justify-between">
           <div class="p-6">
             <div class="flex justify-between items-start mb-4">
-              <span class="px-2.5 py-1 rounded bg-purple-950 text-purple-400 font-mono text-xs font-bold border border-purple-800">HMB-500X</span>
-              <span class="text-[11px] text-purple-300 font-medium"><i class="fa-solid fa-network-wired mr-1"></i> 메가와트급</span>
+              <span class="px-2.5 py-1 rounded bg-purple-50 text-purple-700 font-mono text-xs font-bold border border-purple-200">HMB-500X</span>
+              <span class="text-[11px] text-purple-700 font-semibold"><i class="fa-solid fa-network-wired mr-1 text-purple-600"></i> 메가와트급</span>
             </div>
-            <h4 class="text-lg font-bold text-white mb-1">대형 복합열원 마그네틱 보일러</h4>
-            <p class="text-xs text-slate-400 mb-6">대단지 스마트팜·집단에너지용 500,000 kcal/h</p>
+            <h4 class="text-lg font-bold text-slate-900 mb-1">대형 복합열원 마그네틱 보일러</h4>
+            <p class="text-xs text-slate-500 mb-6">대단지 스마트팜·집단에너지용 500,000 kcal/h</p>
 
-            <div class="space-y-2.5 text-xs text-slate-300 bg-slate-900/60 p-4 rounded-xl border border-slate-800 mb-6 font-mono">
+            <div class="space-y-2.5 text-xs text-slate-700 bg-slate-50 p-4 rounded-xl border border-slate-200 mb-6 font-mono">
               <div class="flex justify-between">
-                <span class="text-slate-400">정격 용량</span>
-                <span class="text-white font-bold">500,000 kcal/h</span>
+                <span class="text-slate-500">정격 용량</span>
+                <span class="text-slate-900 font-bold">500,000 kcal/h</span>
               </div>
               <div class="flex justify-between">
-                <span class="text-slate-400">병렬 운전</span>
-                <span class="text-white">최대 2,000,000 kcal/h</span>
+                <span class="text-slate-500">병렬 운전</span>
+                <span class="text-slate-900">최대 2,000,000 kcal/h</span>
               </div>
               <div class="flex justify-between">
-                <span class="text-slate-400">통합 관제</span>
-                <span class="text-purple-300">Modbus-RTU / IoT 이더넷</span>
+                <span class="text-slate-500">통합 관제</span>
+                <span class="text-purple-700 font-semibold">Modbus-RTU / IoT 이더넷</span>
               </div>
               <div class="flex justify-between">
-                <span class="text-slate-400">소비 전력</span>
-                <span class="text-white">135 kW</span>
+                <span class="text-slate-500">소비 전력</span>
+                <span class="text-slate-900">135 kW</span>
               </div>
             </div>
           </div>
-          <div class="p-6 pt-0 border-t border-slate-800/60 flex items-center justify-between gap-2 mt-auto">
-            <a href="#contact" class="flex-1 py-2 text-center rounded-lg bg-purple-500/10 hover:bg-purple-500/20 text-purple-400 font-semibold text-xs border border-purple-500/30 transition">
+          <div class="p-6 pt-0 border-t border-slate-100 flex items-center justify-between gap-2 mt-auto">
+            <a href="#contact" class="flex-1 py-2.5 text-center rounded-lg bg-purple-50 hover:bg-purple-100 text-purple-700 font-bold text-xs border border-purple-200 transition">
               견적 문의
             </a>
-            <button class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs border border-slate-700 transition" title="카탈로그 PDF">
+            <button class="px-3.5 py-2.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs border border-slate-200 transition" title="카탈로그 PDF">
               <i class="fa-solid fa-download"></i> PDF
             </button>
           </div>
         </div>
 
         <!-- Product 4 -->
-        <div class="glass-card rounded-2xl overflow-hidden border border-slate-800 hover:border-teal-500/50 transition flex flex-col justify-between">
+        <div class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-lg hover:border-teal-300 transition flex flex-col justify-between">
           <div class="p-6">
             <div class="flex justify-between items-start mb-4">
-              <span class="px-2.5 py-1 rounded bg-teal-950 text-teal-400 font-mono text-xs font-bold border border-teal-800">HMD-750</span>
-              <span class="text-[11px] text-teal-400 font-medium"><i class="fa-solid fa-gears mr-1"></i> 정밀 서보</span>
+              <span class="px-2.5 py-1 rounded bg-teal-50 text-teal-700 font-mono text-xs font-bold border border-teal-200">HMD-750</span>
+              <span class="text-[11px] text-teal-700 font-semibold"><i class="fa-solid fa-gears mr-1 text-teal-600"></i> 정밀 서보</span>
             </div>
-            <h4 class="text-lg font-bold text-white mb-1">산업용 정밀 BLDC 서보 모터</h4>
-            <p class="text-xs text-slate-400 mb-6">정격 출력 750W, 고토크 밀도 및 IP67 방수</p>
+            <h4 class="text-lg font-bold text-slate-900 mb-1">산업용 정밀 BLDC 서보 모터</h4>
+            <p class="text-xs text-slate-500 mb-6">정격 출력 750W, 고토크 밀도 및 IP67 방수</p>
 
-            <div class="space-y-2.5 text-xs text-slate-300 bg-slate-900/60 p-4 rounded-xl border border-slate-800 mb-6 font-mono">
+            <div class="space-y-2.5 text-xs text-slate-700 bg-slate-50 p-4 rounded-xl border border-slate-200 mb-6 font-mono">
               <div class="flex justify-between">
-                <span class="text-slate-400">정격 출력</span>
-                <span class="text-white font-bold">750 W (0.75 kW)</span>
+                <span class="text-slate-500">정격 출력</span>
+                <span class="text-slate-900 font-bold">750 W (0.75 kW)</span>
               </div>
               <div class="flex justify-between">
-                <span class="text-slate-400">정격 토크</span>
-                <span class="text-white">2.39 N·m</span>
+                <span class="text-slate-500">정격 토크</span>
+                <span class="text-slate-900">2.39 N·m</span>
               </div>
               <div class="flex justify-between">
-                <span class="text-slate-400">정격 회전수</span>
-                <span class="text-white">3,000 RPM</span>
+                <span class="text-slate-500">정격 회전수</span>
+                <span class="text-slate-900">3,000 RPM</span>
               </div>
               <div class="flex justify-between">
-                <span class="text-slate-400">소음 수준</span>
-                <span class="text-energy-400 font-bold">52 dB 이하 저소음</span>
+                <span class="text-slate-500">소음 수준</span>
+                <span class="text-emerald-600 font-bold">52 dB 이하 저소음</span>
               </div>
             </div>
           </div>
-          <div class="p-6 pt-0 border-t border-slate-800/60 flex items-center justify-between gap-2 mt-auto">
-            <a href="#contact" class="flex-1 py-2 text-center rounded-lg bg-teal-500/10 hover:bg-teal-500/20 text-teal-400 font-semibold text-xs border border-teal-500/30 transition">
+          <div class="p-6 pt-0 border-t border-slate-100 flex items-center justify-between gap-2 mt-auto">
+            <a href="#contact" class="flex-1 py-2.5 text-center rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-700 font-bold text-xs border border-teal-200 transition">
               견적 문의
             </a>
-            <button class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs border border-slate-700 transition" title="카탈로그 PDF">
+            <button class="px-3.5 py-2.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs border border-slate-200 transition" title="카탈로그 PDF">
               <i class="fa-solid fa-download"></i> PDF
             </button>
           </div>
         </div>
 
         <!-- Product 5 -->
-        <div class="glass-card rounded-2xl overflow-hidden border border-slate-800 hover:border-teal-500/50 transition flex flex-col justify-between">
+        <div class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-lg hover:border-teal-300 transition flex flex-col justify-between">
           <div class="p-6">
             <div class="flex justify-between items-start mb-4">
-              <span class="px-2.5 py-1 rounded bg-teal-950 text-teal-400 font-mono text-xs font-bold border border-teal-800">HMD-3700</span>
-              <span class="text-[11px] text-teal-400 font-medium"><i class="fa-solid fa-microchip mr-1"></i> IE4 초프리미엄</span>
+              <span class="px-2.5 py-1 rounded bg-teal-50 text-teal-700 font-mono text-xs font-bold border border-teal-200">HMD-3700</span>
+              <span class="text-[11px] text-teal-700 font-semibold"><i class="fa-solid fa-microchip mr-1 text-teal-600"></i> IE4 초프리미엄</span>
             </div>
-            <h4 class="text-lg font-bold text-white mb-1">고효율 BLDC 인버터 모터</h4>
-            <p class="text-xs text-slate-400 mb-6">산업용 펌프/송풍기용 3.7 kW (5 HP)</p>
+            <h4 class="text-lg font-bold text-slate-900 mb-1">고효율 BLDC 인버터 모터</h4>
+            <p class="text-xs text-slate-500 mb-6">산업용 펌프/송풍기용 3.7 kW (5 HP)</p>
 
-            <div class="space-y-2.5 text-xs text-slate-300 bg-slate-900/60 p-4 rounded-xl border border-slate-800 mb-6 font-mono">
+            <div class="space-y-2.5 text-xs text-slate-700 bg-slate-50 p-4 rounded-xl border border-slate-200 mb-6 font-mono">
               <div class="flex justify-between">
-                <span class="text-slate-400">정격 출력</span>
-                <span class="text-white font-bold">3.7 kW / 5 HP</span>
+                <span class="text-slate-500">정격 출력</span>
+                <span class="text-slate-900 font-bold">3.7 kW / 5 HP</span>
               </div>
               <div class="flex justify-between">
-                <span class="text-slate-400">정격 회전수</span>
-                <span class="text-white">1,800 ~ 3,600 RPM</span>
+                <span class="text-slate-500">정격 회전수</span>
+                <span class="text-slate-900">1,800 ~ 3,600 RPM</span>
               </div>
               <div class="flex justify-between">
-                <span class="text-slate-400">보호 등급</span>
-                <span class="text-sky-400">IP67 (방진방수)</span>
+                <span class="text-slate-500">보호 등급</span>
+                <span class="text-sky-700 font-semibold">IP67 (방진방수)</span>
               </div>
               <div class="flex justify-between">
-                <span class="text-slate-400">전력 절감율</span>
-                <span class="text-energy-400 font-bold">기존 유도기 대비 28%↓</span>
+                <span class="text-slate-500">전력 절감율</span>
+                <span class="text-emerald-600 font-bold">기존 유도기 대비 28%↓</span>
               </div>
             </div>
           </div>
-          <div class="p-6 pt-0 border-t border-slate-800/60 flex items-center justify-between gap-2 mt-auto">
-            <a href="#contact" class="flex-1 py-2 text-center rounded-lg bg-teal-500/10 hover:bg-teal-500/20 text-teal-400 font-semibold text-xs border border-teal-500/30 transition">
+          <div class="p-6 pt-0 border-t border-slate-100 flex items-center justify-between gap-2 mt-auto">
+            <a href="#contact" class="flex-1 py-2.5 text-center rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-700 font-bold text-xs border border-teal-200 transition">
               견적 문의
             </a>
-            <button class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs border border-slate-700 transition" title="카탈로그 PDF">
+            <button class="px-3.5 py-2.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs border border-slate-200 transition" title="카탈로그 PDF">
               <i class="fa-solid fa-download"></i> PDF
             </button>
           </div>
         </div>
 
         <!-- Product 6: HMO-STEEL -->
-        <div class="glass-card rounded-2xl overflow-hidden border border-amber-500/30 hover:border-amber-500/60 transition flex flex-col justify-between">
+        <div class="bg-white rounded-2xl overflow-hidden border border-amber-200 shadow-sm hover:shadow-lg hover:border-amber-400 transition flex flex-col justify-between">
           <div class="p-6">
             <div class="flex justify-between items-start mb-4">
-              <span class="px-2.5 py-1 rounded bg-amber-950 text-amber-400 font-mono text-xs font-bold border border-amber-800">HMO-STEEL</span>
-              <span class="text-[11px] text-amber-400 font-medium"><i class="fa-solid fa-award mr-1"></i> 현대엔지니어링 파트너</span>
+              <span class="px-2.5 py-1 rounded bg-amber-50 text-amber-800 font-mono text-xs font-bold border border-amber-200">HMO-STEEL</span>
+              <span class="text-[11px] text-amber-700 font-semibold"><i class="fa-solid fa-award mr-1 text-amber-600"></i> 현대엔지니어링 파트너</span>
             </div>
-            <h4 class="text-lg font-bold text-white mb-1">대형 플랜트 철구조물 OEM</h4>
-            <p class="text-xs text-slate-400 mb-6">30년 가공 노하우 파이프랙·모듈러 프레임</p>
+            <h4 class="text-lg font-bold text-slate-900 mb-1">대형 플랜트 철구조물 OEM</h4>
+            <p class="text-xs text-slate-500 mb-6">30년 가공 노하우 파이프랙·모듈러 프레임</p>
 
-            <div class="space-y-2.5 text-xs text-slate-300 bg-slate-900/60 p-4 rounded-xl border border-slate-800 mb-6 font-mono">
+            <div class="space-y-2.5 text-xs text-slate-700 bg-slate-50 p-4 rounded-xl border border-slate-200 mb-6 font-mono">
               <div class="flex justify-between">
-                <span class="text-slate-400">월간 생산 CAPA</span>
-                <span class="text-white font-bold">500 톤 이상</span>
+                <span class="text-slate-500">월간 생산 CAPA</span>
+                <span class="text-slate-900 font-bold">500 톤 이상</span>
               </div>
               <div class="flex justify-between">
-                <span class="text-slate-400">보유 레이저</span>
-                <span class="text-white">20 kW 초고출력 파이버</span>
+                <span class="text-slate-500">보유 레이저</span>
+                <span class="text-slate-900">20 kW 초고출력 파이버</span>
               </div>
               <div class="flex justify-between">
-                <span class="text-slate-400">품질 검사</span>
-                <span class="text-amber-300 font-semibold">전수 비파괴검사 (NDT)</span>
+                <span class="text-slate-500">품질 검사</span>
+                <span class="text-amber-700 font-bold">전수 비파괴검사 (NDT)</span>
               </div>
               <div class="flex justify-between">
-                <span class="text-slate-400">납품 인증</span>
-                <span class="text-white">WPS / PQR 용접 승인</span>
+                <span class="text-slate-500">납품 인증</span>
+                <span class="text-slate-900 font-semibold">WPS / PQR 용접 승인</span>
               </div>
             </div>
           </div>
-          <div class="p-6 pt-0 border-t border-slate-800/60 flex items-center justify-between gap-2 mt-auto">
-            <a href="#contact" class="flex-1 py-2 text-center rounded-lg bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 font-semibold text-xs border border-amber-500/30 transition">
+          <div class="p-6 pt-0 border-t border-slate-100 flex items-center justify-between gap-2 mt-auto">
+            <a href="#contact" class="flex-1 py-2.5 text-center rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold text-xs border border-amber-200 transition">
               도면 견적 문의
             </a>
-            <button class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs border border-slate-700 transition" title="설비 카탈로그 PDF">
+            <button class="px-3.5 py-2.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs border border-slate-200 transition" title="설비 카탈로그 PDF">
               <i class="fa-solid fa-download"></i> PDF
             </button>
           </div>
@@ -584,57 +568,57 @@
   </section>
 
   <!-- Dedicated OEM Section (#oem) -->
-  <section id="oem" class="py-20 bg-slate-900/40 border-b border-slate-800">
+  <section id="oem" class="py-20 bg-slate-50 border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         <div class="lg:col-span-6 space-y-6">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-amber-950/80 text-amber-300 border border-amber-800/60">
-            <i class="fa-solid fa-shield-halved"></i> 30-Year Heritage in Heavy Steel Structures
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-amber-100 text-amber-900 border border-amber-200">
+            <i class="fa-solid fa-shield-halved text-amber-700"></i> 30-Year Heritage in Heavy Steel Structures
           </div>
-          <h3 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+          <h3 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
             현대엔지니어링 1차 협력사<br/>
-            <span class="text-amber-400">무결점 정밀 철구조물 OEM</span>
+            <span class="text-amber-700">무결점 정밀 철구조물 OEM</span>
           </h3>
-          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
             1994년 설립 이후 30년 동안 국내 대표 플랜트·엔지니어링 기업들의 핵심 파트너로 성장해 왔습니다. 제1·2공장(화성시 남양읍·향남읍)의 대규모 생산 인프라와 20kW 레이저, 1,000톤 절곡기를 통해 규격 외 특수 강구조물도 완벽하게 생산 납품합니다.
           </p>
           <div class="grid grid-cols-2 gap-4 pt-2 text-xs">
-            <div class="bg-slate-950 p-4 rounded-xl border border-slate-800">
-              <div class="text-amber-400 font-bold mb-1"><i class="fa-solid fa-check-double mr-1"></i> 검증된 실적</div>
-              <p class="text-slate-400">현대엔지니어링 석유화학 플랜트 모듈, 대형 반도체 클린룸 구조물 프레임 납품</p>
+            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+              <div class="text-amber-700 font-bold mb-1"><i class="fa-solid fa-check-double mr-1"></i> 검증된 실적</div>
+              <p class="text-slate-600">현대엔지니어링 석유화학 플랜트 모듈, 대형 반도체 클린룸 구조물 프레임 납품</p>
             </div>
-            <div class="bg-slate-950 p-4 rounded-xl border border-slate-800">
-              <div class="text-amber-400 font-bold mb-1"><i class="fa-solid fa-file-contract mr-1"></i> 품질 인증</div>
-              <p class="text-slate-400">ISO 9001:2015, 화성시 지정 뿌리기업, 용접사 전원 WPS/PQR 자격 보유</p>
+            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+              <div class="text-amber-700 font-bold mb-1"><i class="fa-solid fa-file-contract mr-1"></i> 품질 인증</div>
+              <p class="text-slate-600">ISO 9001:2015, 화성시 지정 뿌리기업, 용접사 전원 WPS/PQR 자격 보유</p>
             </div>
           </div>
         </div>
         <div class="lg:col-span-6">
-          <div class="glass-card rounded-2xl p-6 border border-amber-500/20 space-y-4">
-            <div class="text-xs font-bold text-white uppercase tracking-wider mb-2 flex justify-between items-center">
+          <div class="bg-white rounded-2xl p-6 border border-amber-200 shadow-md space-y-4">
+            <div class="text-xs font-bold text-slate-900 uppercase tracking-wider mb-2 flex justify-between items-center">
               <span>보유 핵심 가공 설비 현황</span>
-              <span class="text-amber-400 font-mono">월 생산 CAPA 500+ Ton</span>
+              <span class="text-amber-700 font-mono font-bold">월 생산 CAPA 500+ Ton</span>
             </div>
             <div class="space-y-3 text-xs">
-              <div class="p-3 rounded-lg bg-slate-950 border border-slate-800 flex justify-between items-center">
-                <span class="text-slate-300 font-semibold">20kW 초고출력 광섬유 레이저 절단기</span>
-                <span class="text-slate-400 font-mono">최대 두께 50mm 절단</span>
+              <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 flex justify-between items-center">
+                <span class="text-slate-800 font-semibold">20kW 초고출력 광섬유 레이저 절단기</span>
+                <span class="text-slate-500 font-mono">최대 두께 50mm 절단</span>
               </div>
-              <div class="p-3 rounded-lg bg-slate-950 border border-slate-800 flex justify-between items-center">
-                <span class="text-slate-300 font-semibold">1,000톤 CNC 대형 유압 절곡기</span>
-                <span class="text-slate-400 font-mono">길이 8,000mm 벤딩</span>
+              <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 flex justify-between items-center">
+                <span class="text-slate-800 font-semibold">1,000톤 CNC 대형 유압 절곡기</span>
+                <span class="text-slate-500 font-mono">길이 8,000mm 벤딩</span>
               </div>
-              <div class="p-3 rounded-lg bg-slate-950 border border-slate-800 flex justify-between items-center">
-                <span class="text-slate-300 font-semibold">다관절 6축 자동 아크 용접 로봇 (8기)</span>
-                <span class="text-slate-400 font-mono">균일 비드 및 100% NDT 합격</span>
+              <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 flex justify-between items-center">
+                <span class="text-slate-800 font-semibold">다관절 6축 자동 아크 용접 로봇 (8기)</span>
+                <span class="text-slate-500 font-mono">균일 비드 및 100% NDT 합격</span>
               </div>
-              <div class="p-3 rounded-lg bg-slate-950 border border-slate-800 flex justify-between items-center">
-                <span class="text-slate-300 font-semibold">H빔 전용 3차원 다축 천공/절단 라인</span>
-                <span class="text-slate-400 font-mono">대형 빌딩/파이프랙 가공</span>
+              <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 flex justify-between items-center">
+                <span class="text-slate-800 font-semibold">H빔 전용 3차원 다축 천공/절단 라인</span>
+                <span class="text-slate-500 font-mono">대형 빌딩/파이프랙 가공</span>
               </div>
             </div>
             <div class="pt-2 text-right">
-              <a href="#contact" class="inline-flex items-center text-xs font-bold text-amber-400 hover:text-amber-300">
+              <a href="#contact" class="inline-flex items-center text-xs font-bold text-amber-700 hover:text-amber-800">
                 OEM 도면 검토 및 견적 문의하기 <i class="fa-solid fa-arrow-right ml-1.5"></i>
               </a>
             </div>
@@ -644,36 +628,35 @@
     </div>
   </section>
 
-
-  <!-- Lead-Gen Contact Form (3-Step Guided Form) -->
-  <section id="contact" class="py-20 bg-slate-900/60">
+  <!-- Lead-Gen Contact Form (Light Theme) -->
+  <section id="contact" class="py-20 bg-gradient-to-b from-white to-sky-50/50">
     <div class="max-w-4xl mx-auto px-4 sm:px-8">
       <div class="text-center mb-12">
-        <h2 class="text-xs uppercase tracking-widest text-sky-400 font-mono font-bold">Direct Inquiry</h2>
-        <h3 class="text-3xl font-extrabold text-white tracking-tight mt-1">B2B 맞춤 견적 및 설치 타당성 검토 요청</h3>
-        <p class="text-slate-400 text-sm mt-2">현장 환경과 도면을 남겨주시면 담당 수석 엔지니어가 24시간 내 회신드립니다.</p>
+        <h2 class="text-xs uppercase tracking-widest text-sky-600 font-mono font-bold">Direct Inquiry</h2>
+        <h3 class="text-3xl font-extrabold text-slate-900 tracking-tight mt-1">B2B 맞춤 견적 및 설치 타당성 검토 요청</h3>
+        <p class="text-slate-600 text-sm mt-2">현장 환경과 도면을 남겨주시면 담당 수석 엔지니어가 24시간 내 회신드립니다.</p>
       </div>
 
-      <div class="glass-card p-8 sm:p-10 rounded-2xl border border-sky-500/30 shadow-2xl">
+      <div class="bg-white p-8 sm:p-10 rounded-2xl border border-sky-200 shadow-xl">
         <form class="space-y-6" onsubmit="event.preventDefault(); alert('데모 견적 신청이 정상 접수되었습니다. (테스트)');">
           <!-- Step 1: Category -->
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-2">1. 문의 제품군 선택 *</label>
+            <label class="block text-xs font-bold text-slate-700 mb-2">1. 문의 제품군 선택 *</label>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              <label class="flex items-center p-3 rounded-lg bg-slate-950 border border-slate-800 cursor-pointer hover:border-sky-500 transition text-xs">
-                <input type="radio" name="product_type" checked class="text-sky-500 mr-2" />
+              <label class="flex items-center p-3 rounded-lg bg-slate-50 border border-slate-200 cursor-pointer hover:border-sky-500 transition text-xs font-medium text-slate-800">
+                <input type="radio" name="product_type" checked class="text-sky-600 mr-2" />
                 <span>자석 보일러</span>
               </label>
-              <label class="flex items-center p-3 rounded-lg bg-slate-950 border border-slate-800 cursor-pointer hover:border-sky-500 transition text-xs">
-                <input type="radio" name="product_type" class="text-sky-500 mr-2" />
+              <label class="flex items-center p-3 rounded-lg bg-slate-50 border border-slate-200 cursor-pointer hover:border-sky-500 transition text-xs font-medium text-slate-800">
+                <input type="radio" name="product_type" class="text-sky-600 mr-2" />
                 <span>BLDC 모터</span>
               </label>
-              <label class="flex items-center p-3 rounded-lg bg-slate-950 border border-slate-800 cursor-pointer hover:border-sky-500 transition text-xs">
-                <input type="radio" name="product_type" class="text-sky-500 mr-2" />
+              <label class="flex items-center p-3 rounded-lg bg-slate-50 border border-slate-200 cursor-pointer hover:border-sky-500 transition text-xs font-medium text-slate-800">
+                <input type="radio" name="product_type" class="text-sky-600 mr-2" />
                 <span>철구조물 OEM</span>
               </label>
-              <label class="flex items-center p-3 rounded-lg bg-slate-950 border border-slate-800 cursor-pointer hover:border-sky-500 transition text-xs">
-                <input type="radio" name="product_type" class="text-sky-500 mr-2" />
+              <label class="flex items-center p-3 rounded-lg bg-slate-50 border border-slate-200 cursor-pointer hover:border-sky-500 transition text-xs font-medium text-slate-800">
+                <input type="radio" name="product_type" class="text-sky-600 mr-2" />
                 <span>기타/유지보수</span>
               </label>
             </div>
@@ -682,8 +665,8 @@
           <!-- Step 2: Details -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-2">설치 환경 / 용도</label>
-              <select class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-sky-500">
+              <label class="block text-xs font-bold text-slate-700 mb-2">설치 환경 / 용도</label>
+              <select class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2.5 text-xs text-slate-800 focus:outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500">
                 <option>스마트팜 / 농업용 온실</option>
                 <option>제조 공장 / 산업 플랜트</option>
                 <option>상업 시설 / 호텔 / 기숙사</option>
@@ -691,45 +674,45 @@
               </select>
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-2">예상 요구 용량 (선택)</label>
-              <input type="text" placeholder="예: 100,000 kcal/h or 3.7 kW" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-sky-500" />
+              <label class="block text-xs font-bold text-slate-700 mb-2">예상 요구 용량 (선택)</label>
+              <input type="text" placeholder="예: 100,000 kcal/h or 3.7 kW" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2.5 text-xs text-slate-800 focus:outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500" />
             </div>
           </div>
 
           <!-- Step 3: Contact Info -->
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-2">회사명 / 단체명 *</label>
-              <input type="text" required placeholder="(주)한국농업" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-sky-500" />
+              <label class="block text-xs font-bold text-slate-700 mb-2">회사명 / 단체명 *</label>
+              <input type="text" required placeholder="(주)한국농업" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2.5 text-xs text-slate-800 focus:outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-2">담당자 성함 / 직책 *</label>
-              <input type="text" required placeholder="홍길동 팀장" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-sky-500" />
+              <label class="block text-xs font-bold text-slate-700 mb-2">담당자 성함 / 직책 *</label>
+              <input type="text" required placeholder="홍길동 팀장" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2.5 text-xs text-slate-800 focus:outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-2">연락처 *</label>
-              <input type="tel" required placeholder="010-1234-5678" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-sky-500" />
+              <label class="block text-xs font-bold text-slate-700 mb-2">연락처 *</label>
+              <input type="tel" required placeholder="010-1234-5678" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2.5 text-xs text-slate-800 focus:outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500" />
             </div>
           </div>
 
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-2">요청 사항 및 기존 열원 현황</label>
-            <textarea rows="3" placeholder="기존 사용 보일러(등유/가스) 월 사용량이나 배관 상태, 또는 도면 세부사항을 적어주시면 정확한 절감 시뮬레이션이 가능합니다." class="w-full bg-slate-950 border border-slate-800 rounded-lg p-3 text-xs text-slate-200 focus:outline-none focus:border-sky-500"></textarea>
+            <label class="block text-xs font-bold text-slate-700 mb-2">요청 사항 및 기존 열원 현황</label>
+            <textarea rows="3" placeholder="기존 사용 보일러(등유/가스) 월 사용량이나 배관 상태, 또는 도면 세부사항을 적어주시면 정확한 절감 시뮬레이션이 가능합니다." class="w-full bg-white border border-slate-300 rounded-lg p-3 text-xs text-slate-800 focus:outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500"></textarea>
           </div>
 
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-2">도면 / 사양서 첨부 (선택, 최대 30MB)</label>
-            <div class="border-2 border-dashed border-slate-800 rounded-lg p-4 text-center hover:border-sky-500 transition cursor-pointer text-xs text-slate-400">
-              <i class="fa-solid fa-cloud-arrow-up text-xl text-sky-400 mb-1"></i>
+            <label class="block text-xs font-bold text-slate-700 mb-2">도면 / 사양서 첨부 (선택, 최대 30MB)</label>
+            <div class="border-2 border-dashed border-slate-300 bg-slate-50 rounded-lg p-4 text-center hover:border-sky-500 hover:bg-sky-50/40 transition cursor-pointer text-xs text-slate-500">
+              <i class="fa-solid fa-cloud-arrow-up text-xl text-sky-600 mb-1"></i>
               <div>CAD(.dwg), PDF, ZIP 파일 지원 (클릭하여 파일 선택)</div>
             </div>
           </div>
 
           <div class="flex items-center justify-between pt-2">
             <div class="text-[11px] text-slate-500">
-              <i class="fa-solid fa-shield-halved text-sky-400 mr-1"></i> 고객 정보는 견적 산출 외 목적으로 사용되지 않습니다.
+              <i class="fa-solid fa-shield-halved text-sky-600 mr-1"></i> 고객 정보는 견적 산출 외 목적으로 사용되지 않습니다.
             </div>
-            <button type="submit" class="px-8 py-3 rounded-lg bg-sky-500 hover:bg-sky-400 text-white font-bold text-sm shadow-lg shadow-sky-500/25 transition">
+            <button type="submit" class="px-8 py-3 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-bold text-sm shadow-md shadow-sky-600/20 transition">
               견적 요청 접수하기 <i class="fa-solid fa-paper-plane ml-1.5"></i>
             </button>
           </div>
@@ -738,36 +721,36 @@
     </div>
   </section>
 
-  <!-- Footer -->
-  <footer class="bg-slate-950 border-t border-slate-800 py-12 text-slate-500 text-xs">
+  <!-- Footer (Deep Navy Tone for solid anchoring) -->
+  <footer class="bg-slate-900 border-t border-slate-800 py-12 text-slate-400 text-xs">
     <div class="max-w-7xl mx-auto px-4 sm:px-8 grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
       <div class="space-y-2">
         <div class="text-sm font-bold text-white">(주)한맥테크놀로지</div>
-        <p class="text-[11px]">30년 철구조물 가공 신뢰와 차세대 친환경 자석 보일러 혁신</p>
-        <p class="text-[11px] text-sky-400">현대엔지니어링 1차 협력사 | 화성시 뿌리기업</p>
+        <p class="text-[11px] text-slate-400">30년 철구조물 가공 신뢰와 차세대 친환경 자석 보일러 혁신</p>
+        <p class="text-[11px] text-sky-400 font-semibold">현대엔지니어링 1차 협력사 | 화성시 뿌리기업</p>
       </div>
       <div>
-        <div class="text-slate-300 font-semibold mb-2">본사 및 제1공장</div>
+        <div class="text-slate-200 font-semibold mb-2">본사 및 제1공장</div>
         <p>경기도 화성시 남양읍 현대기아로 452번길 18</p>
         <p class="mt-1">TEL: 031-355-9400 | FAX: 031-355-9409</p>
       </div>
       <div>
-        <div class="text-slate-300 font-semibold mb-2">제2공장 및 R&D센터</div>
+        <div class="text-slate-200 font-semibold mb-2">제2공장 및 R&D센터</div>
         <p>경기도 화성시 향남읍 발안공단로 82</p>
         <p class="mt-1">E-MAIL: contact@hanmactech.co.kr</p>
       </div>
       <div>
-        <div class="text-slate-300 font-semibold mb-2">인증 현황</div>
+        <div class="text-slate-200 font-semibold mb-2">인증 현황</div>
         <p>• ISO 9001:2015 품질인증</p>
         <p>• 기술특허 7건 등록 및 출원</p>
         <p>• 기술보증기금 벤처기업 인증</p>
       </div>
     </div>
-    <div class="max-w-7xl mx-auto px-4 sm:px-8 border-t border-slate-900 pt-6 flex flex-col sm:flex-row justify-between items-center text-[11px]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 border-t border-slate-800 pt-6 flex flex-col sm:flex-row justify-between items-center text-[11px] text-slate-500">
       <div>© 2026 Hanmac Technology Co., Ltd. All Rights Reserved.</div>
       <div class="mt-2 sm:mt-0 space-x-4">
-        <a href="#" class="hover:text-slate-400">개인정보처리방침</a>
-        <a href="#" class="hover:text-slate-400">이용약관</a>
+        <a href="#" class="hover:text-slate-300">개인정보처리방침</a>
+        <a href="#" class="hover:text-slate-300">이용약관</a>
       </div>
     </div>
   </footer>
