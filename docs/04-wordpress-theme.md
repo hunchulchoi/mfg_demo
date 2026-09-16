@@ -57,6 +57,18 @@ wordpress/wp-content/themes/hanmac-tech/
 
 ## 5. 설치 방법
 
+### 로컬 (docker-compose)
+
+```bash
+./scripts/setup-local.sh   # db+wordpress 기동 → core install → kadence → hanmac-tech 활성화(시드 자동)
+# http://localhost:8090  /  wp-admin: admin / admin1234!
+```
+
+* `docker-compose.yml`: mariadb:11.4 + wordpress:6-php8.3-apache (포트 8090) + wp-cli `tools` 프로파일 서비스
+* 테마 디렉토리는 `:ro` 바인드 마운트 — 로컬 편집 즉시 반영
+
+### 수동 설치
+
 1. Kadence 테마 설치 (`wp theme install kadence` 또는 관리자 > 테마)
 2. `hanmac-tech` 폴더를 `wp-content/themes/`에 복사
 3. 테마 활성화 → `after_switch_theme` 훅이 제품 5종·특허 7건 시드 + "메인" 전면 페이지 자동 설정
