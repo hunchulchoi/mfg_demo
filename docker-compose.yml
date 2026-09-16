@@ -1,73 +1,81 @@
-services:
-  db:
-    image: mariadb:11.4
-    container_name: hmt_db
-    restart: unless-stopped
-    environment:
-      MARIADB_DATABASE: ${DB_NAME}
-      MARIADB_USER: ${DB_USER}
-      MARIADB_PASSWORD: ${DB_PASSWORD}
-      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-localdev_root_password}
-      MARIADB_AUTO_UPGRADE: "1"
-    volumes:
-      - db_data:/var/lib/mysql
-    healthcheck:
-      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
-      interval: 10s
-      timeout: 5s
-      retries: 10
-    networks:
-      - hmt_net
+name: mfg-demo
 
+services:
   wordpress:
     image: wordpress:6-php8.3-apache
-    container_name: hmt_wp
-    restart: unless-stopped
-    depends_on:
-      db:
-        condition: service_healthy
-    ports:
-      - "8090:80"
+    container_name: mfg_demo_wp
+    restart: "no"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f -s http://localhost/ || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+    networks:
+      - default
+      - traefik
+      - mariadb
+    labels:
+      - "sablier.enable=true"
+      - "sablier.group=mfg-demo"
+      - "traefik.enable=true"
+      - "traefik.docker.allownonrunning=true"
+      - "traefik.docker.network=${TRAEFIK_NETWORK:-traefik_default}"
+      - "traefik.http.routers.mfg-demo.rule=Host(`${TRAEFIK_HOST:-mfg-demo.devfor.link}`)"
+      - "traefik.http.routers.mfg-demo.entrypoints=${TRAEFIK_ENTRYPOINTS:-web,websecure}"
+      - "traefik.http.routers.mfg-demo.tls=true"
+      - "traefik.http.routers.mfg-demo.tls.certresolver=${TRAEFIK_CERTRESOLVER:-letsencrypt}"
+      - "traefik.http.routers.mfg-demo.middlewares=sablier-mfg-demo@file"
+      - "traefik.http.routers.mfg-demo.service=mfg-demo"
+      - "traefik.http.services.mfg-demo.loadbalancer.server.port=80"
     environment:
-      WORDPRESS_DB_HOST: db:3306
-      WORDPRESS_DB_NAME: ${DB_NAME}
-      WORDPRESS_DB_USER: ${DB_USER}
-      WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
+      WORDPRESS_DB_HOST: "${WP_DB_HOST:-mariadb}:${DB_PORT:-3306}"
+      WORDPRESS_DB_NAME: "${DB_NAME:-mfg_demo}"
+      WORDPRESS_DB_USER: "${DB_USER:-mfg_demo}"
+      WORDPRESS_DB_PASSWORD: "${DB_PASSWORD}"
+      WORDPRESS_TABLE_PREFIX: "${WP_TABLE_PREFIX:-wp_}"
+      WORDPRESS_DEBUG: "${WP_DEBUG:-0}"
+      WP_URL: "${WP_URL:-https://mfg-demo.devfor.link}"
       WORDPRESS_CONFIG_EXTRA: |
-        define('WP_ENVIRONMENT_TYPE', 'local');
+        if (isset($$_SERVER['HTTP_X_FORWARDED_PROTO']) && strpos($$_SERVER['HTTP_X_FORWARDED_PROTO'], 'https') !== false) {
+            $$_SERVER['HTTPS'] = 'on';
+        }
+        define('WP_HOME', getenv('WP_URL') ?: 'https://${TRAEFIK_HOST:-mfg-demo.devfor.link}');
+        define('WP_SITEURL', getenv('WP_URL') ?: 'https://${TRAEFIK_HOST:-mfg-demo.devfor.link}');
         define('FS_METHOD', 'direct');
     volumes:
       - wp_data:/var/www/html
-      - ./wordpress/wp-content/themes/hanmac-tech:/var/www/html/wp-content/themes/hanmac-tech:ro
-    networks:
-      - hmt_net
+      - ./wordpress/wp-content/themes/hanmac-tech:/var/www/html/wp-content/themes/hanmac-tech
 
   cli:
     image: wordpress:cli-php8.3
-    container_name: hmt_cli
-    depends_on:
-      db:
-        condition: service_healthy
-      wordpress:
-        condition: service_started
+    container_name: mfg_demo_cli
+    user: "33:33"
+    working_dir: /var/www/html
+    networks:
+      - default
+      - mariadb
     environment:
-      WORDPRESS_DB_HOST: db:3306
-      WORDPRESS_DB_NAME: ${DB_NAME}
-      WORDPRESS_DB_USER: ${DB_USER}
-      WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
+      WORDPRESS_DB_HOST: "${WP_DB_HOST:-mariadb}:${DB_PORT:-3306}"
+      WORDPRESS_DB_NAME: "${DB_NAME:-mfg_demo}"
+      WORDPRESS_DB_USER: "${DB_USER:-mfg_demo}"
+      WORDPRESS_DB_PASSWORD: "${DB_PASSWORD}"
     volumes:
       - wp_data:/var/www/html
-      - ./wordpress/wp-content/themes/hanmac-tech:/var/www/html/wp-content/themes/hanmac-tech:ro
-    user: "33:33"
-    networks:
-      - hmt_net
+      - ./wordpress/wp-content/themes/hanmac-tech:/var/www/html/wp-content/themes/hanmac-tech
     profiles:
       - tools
 
 volumes:
-  db_data:
   wp_data:
+    name: mfg_demo_wp_data
 
 networks:
-  hmt_net:
-    driver: bridge
+  default:
+    name: mfg-demo_default
+  traefik:
+    external: true
+    name: ${TRAEFIK_NETWORK:-traefik_default}
+  mariadb:
+    external: true
+    name: ${MARIADB_NETWORK:-mariadb_default}
