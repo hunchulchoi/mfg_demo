@@ -38,17 +38,39 @@ h1, h2, h3, h4, .text-balance {
 .spring-btn:active {
   transform: scale(0.97);
 }
-/* Scroll Reveal Title Animation */
+/* Scroll Reveal Title Animation — blur + slide-up + settle */
 .scroll-reveal-title {
-  opacity: 0.2;
-  transform: translateY(16px);
-  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
+  opacity: 0;
+  transform: translateY(34px) scale(0.97);
+  filter: blur(8px);
+  letter-spacing: 0.06em;
+  transition:
+    opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    letter-spacing 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform, filter;
 }
 .scroll-reveal-title.revealed {
   opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+  letter-spacing: normal;
+}
+/* Staggered reveal for inner heading lines */
+.scroll-reveal-title > * {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.scroll-reveal-title.revealed > * {
+  opacity: 1;
   transform: translateY(0);
 }
+.scroll-reveal-title.revealed > *:nth-child(1) { transition-delay: 0.05s; }
+.scroll-reveal-title.revealed > *:nth-child(2) { transition-delay: 0.18s; }
+.scroll-reveal-title.revealed > *:nth-child(3) { transition-delay: 0.3s; }
+.scroll-reveal-title.revealed > *:nth-child(4) { transition-delay: 0.42s; }
 /* Animated modern title accent underline bar */
 .title-accent-bar {
   display: block;
@@ -68,9 +90,11 @@ h1, h2, h3, h4, .text-balance {
   margin-right: auto;
 }
 @media (prefers-reduced-motion: reduce) {
-  .scroll-reveal-title {
+  .scroll-reveal-title,
+  .scroll-reveal-title > * {
     opacity: 1 !important;
     transform: none !important;
+    filter: none !important;
     transition: none !important;
   }
   .title-accent-bar {
