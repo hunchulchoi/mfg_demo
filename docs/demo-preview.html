@@ -90,8 +90,15 @@
     </div>
   </header>
 
-  <!-- Hero Section (Light Theme) -->
-  <section class="relative overflow-hidden pt-16 pb-20 bg-gradient-to-b from-white via-sky-50/40 to-slate-50 border-b border-slate-200">
+  <!-- Hero Section (Light Theme with Factory & Lab Background) -->
+  <section class="relative overflow-hidden pt-16 pb-20 border-b border-slate-200">
+    <!-- Factory & Lab Background Image with Soft Gradient Masking -->
+    <div class="absolute inset-0 -z-10">
+      <img src="images/hero_factory_lab_bg.jpg" alt="첨단 제조 공장 및 R&D 연구소 전경" class="w-full h-full object-cover object-center" />
+      <div class="absolute inset-0 bg-gradient-to-r from-white via-white/92 to-white/75 backdrop-blur-[1.5px]"></div>
+      <div class="absolute inset-0 bg-gradient-to-b from-white/80 via-transparent to-slate-50"></div>
+    </div>
+
     <div class="max-w-7xl mx-auto px-4 sm:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         <div class="lg:col-span-7 space-y-6">

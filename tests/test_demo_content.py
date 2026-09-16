@@ -57,5 +57,9 @@ class TestDemoContent(unittest.TestCase):
         self.assertIn("images/bldc_motor_product.jpg", self.html_text)
         self.assertIn("images/heavy_steel_oem.jpg", self.html_text)
 
+    def test_hero_background_image_included(self):
+        """히어로 섹션 배경에 공장 및 연구소 실사 배경 이미지가 적용되어야 함"""
+        self.assertIn("images/hero_factory_lab_bg.jpg", self.html_text)
+
 if __name__ == "__main__":
     unittest.main()
