@@ -1,0 +1,80 @@
+body {
+  font-family: "Pretendard Variable", Pretendard, sans-serif;
+  word-break: keep-all;
+}
+h1, h2, h3, h4, .text-balance {
+  text-wrap: balance;
+}
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+/* Infinite Marquee Animation */
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+.animate-marquee {
+  display: flex;
+  width: 200%;
+  animation: marquee 30s linear infinite;
+}
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+.mask-linear {
+  mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+    width: 100%;
+  }
+}
+/* Smooth spring button click feel */
+.spring-btn {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.spring-btn:active {
+  transform: scale(0.97);
+}
+/* Scroll Reveal Title Animation */
+.scroll-reveal-title {
+  opacity: 0.2;
+  transform: translateY(16px);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+.scroll-reveal-title.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* Animated modern title accent underline bar */
+.title-accent-bar {
+  display: block;
+  width: 0%;
+  height: 3px;
+  background: linear-gradient(90deg, #0284c7, #10b981);
+  border-radius: 9999px;
+  margin-top: 8px;
+  transition: width 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.12s;
+}
+.scroll-reveal-title.revealed .title-accent-bar,
+.title-accent-bar.expanded {
+  width: 56px;
+}
+.text-center .title-accent-bar {
+  margin-left: auto;
+  margin-right: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal-title {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .title-accent-bar {
+    width: 56px !important;
+    transition: none !important;
+  }
+}
