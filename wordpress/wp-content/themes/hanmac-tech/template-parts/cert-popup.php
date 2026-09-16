@@ -10,10 +10,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 <div id="cert-popup" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="cert-popup-title">
 	<div id="cert-popup-backdrop" class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm"></div>
 
-	<div class="relative bg-white rounded-2xl shadow-tinted-lg border border-slate-200 max-w-lg w-full p-6 sm:p-8 max-h-[90vh] overflow-y-auto">
-		<button id="cert_popup_close" type="button" aria-label="팝업 닫기" class="absolute top-4 right-4 w-8 h-8 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition spring-btn">
+	<div class="relative cert-frame rounded-2xl max-w-lg w-full p-6 sm:p-8 max-h-[90vh] overflow-y-auto">
+		<button id="cert_popup_close" type="button" aria-label="팝업 닫기" class="absolute top-4 right-4 w-8 h-8 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition spring-btn z-10">
 			<i class="fa-solid fa-xmark text-lg"></i>
 		</button>
+
+		<div class="gold-seal" aria-hidden="true"><span>認</span></div>
 
 		<div class="text-center mb-6">
 			<h2 id="cert-popup-title" class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">

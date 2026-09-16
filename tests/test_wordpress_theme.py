@@ -191,6 +191,15 @@ class TestWordPressTheme(unittest.TestCase):
         for img in ["net_cert_badge.png", "nep_cert_badge.png"]:
             self.assertTrue((self.theme / "assets" / "images" / img).exists(), img)
 
+    def test_cert_popup_has_certificate_gold_decoration(self):
+        """상장 스타일 데코: 금박 씰 + 골드 프레임"""
+        tpl = self._read("template-parts/cert-popup.php")
+        css = self._read("assets/css/theme.css")
+        self.assertIn("gold-seal", tpl)
+        self.assertIn("cert-frame", tpl)
+        self.assertIn(".gold-seal", css)
+        self.assertIn(".cert-frame", css)
+
     def test_images_copied(self):
         """테마 assets/images에 데모 이미지 4종 복사"""
         for img in ["hero_factory_lab_bg.jpg", "hybrid_boiler_hero.jpg",
