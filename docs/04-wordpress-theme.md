@@ -64,7 +64,7 @@ wordpress/wp-content/themes/hanmac-tech/
 # http://localhost:8090  /  wp-admin: admin / admin1234!
 ```
 
-* `docker-compose.yml`: mariadb:11.4 + wordpress:6-php8.3-apache (포트 8090) + wp-cli `tools` 프로파일 서비스
+* `docker-compose.yml`: mariadb:11.4 + wordpress:7.1-php8.3-apache (포트 8090) + wp-cli `tools` 프로파일 서비스
 * 테마 디렉토리는 `:ro` 바인드 마운트 — 로컬 편집 즉시 반영
 
 ### 수동 설치
