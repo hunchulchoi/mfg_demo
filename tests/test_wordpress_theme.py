@@ -197,8 +197,12 @@ class TestWordPressTheme(unittest.TestCase):
         css = self._read("assets/css/theme.css")
         self.assertIn("gold-seal", tpl)
         self.assertIn("cert-frame", tpl)
+        self.assertIn("seal-ribbon", tpl)
+        self.assertIn("cert-headline", tpl)
         self.assertIn(".gold-seal", css)
         self.assertIn(".cert-frame", css)
+        self.assertIn(".seal-ribbon", css)
+        self.assertIn(".cert-headline", css)
 
     def test_images_copied(self):
         """테마 assets/images에 데모 이미지 4종 복사"""

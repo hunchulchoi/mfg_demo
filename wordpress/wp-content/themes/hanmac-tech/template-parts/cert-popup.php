@@ -15,13 +15,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<i class="fa-solid fa-xmark text-lg"></i>
 		</button>
 
-		<div class="gold-seal" aria-hidden="true"><span>認</span></div>
+		<div class="seal-wrap" aria-hidden="true">
+			<div class="gold-seal"><span>認</span></div>
+			<div class="seal-ribbon"><i></i><i></i></div>
+		</div>
 
 		<div class="text-center mb-6">
 			<h2 id="cert-popup-title" class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
 				AI기반 하이브리드 자석보일러
 			</h2>
-			<p class="text-sm text-slate-600 mt-1">국가 공인 기술·제품 인증 동시 획득</p>
+			<p class="cert-headline">국가 공인 기술·제품 인증 동시 획득</p>
 			<span class="title-accent-bar" style="width:56px;margin-left:auto;margin-right:auto;"></span>
 		</div>
 
