@@ -41,5 +41,10 @@ class TestDemoContent(unittest.TestCase):
         for pat in ["10-2412891", "10-2384912", "10-2519302", "10-2294819", "10-2184920", "10-2601934", "10-2648192"]:
             self.assertIn(pat, self.html_text)
 
+    def test_demo_notice_banner_in_html(self):
+        """최상단에 데모용 페이지 및 가상 데이터 안내 배너가 있어야 함"""
+        self.assertIn("데모용 페이지", self.html_text)
+        self.assertIn("가상의 데이터", self.html_text)
+
 if __name__ == "__main__":
     unittest.main()
