@@ -30,11 +30,16 @@ class TestDemoContent(unittest.TestCase):
             self.assertIn(kw, self.html_text)
 
     def test_key_products_included(self):
-        """하이브리드 자석 보일러와 BLDC 모터 핵심 모델이 포함되어야 함"""
-        self.assertIn("HMB-100S", self.html_text)
-        self.assertIn("HMB-300I", self.html_text)
-        self.assertIn("HMD-3700", self.html_text)
+        """하이브리드 자석 보일러와 BLDC 모터, OEM 6종 모델이 포함되어야 함"""
+        for prod in ["HMB-100S", "HMB-300I", "HMB-500X", "HMD-750", "HMD-3700", "HMO-STEEL"]:
+            self.assertIn(prod, self.html_text)
         self.assertIn("100,000 kcal/h", self.html_text)
+        self.assertIn("id=\"oem\"", self.html_text)
+
+    def test_patents_in_html(self):
+        """HTML 프리뷰에도 특허 7건 등록번호가 모두 노출되어야 함"""
+        for pat in ["10-2412891", "10-2384912", "10-2519302", "10-2294819", "10-2184920", "10-2601934", "10-2648192"]:
+            self.assertIn(pat, self.html_text)
 
 if __name__ == "__main__":
     unittest.main()
