@@ -12,9 +12,9 @@ class TestDockerCompose(unittest.TestCase):
         self.text = COMPOSE.read_text(encoding="utf-8")
 
     def test_services_defined(self):
-        """wordpress 서비스 정의 및 외부 공통 MariaDB 사용 (자체 db 컨테이너 없음)"""
+        """wordpress 서비스 정의(7.1 버전) 및 외부 공통 MariaDB 사용 (자체 db 컨테이너 없음)"""
         self.assertIn("wordpress:", self.text)
-        self.assertRegex(self.text, r"image:\s*wordpress")
+        self.assertRegex(self.text, r"image:\s*wordpress:7\.1")
         self.assertNotIn("\n  db:\n", self.text, "Shared MariaDB must be used, no local db service")
 
     def test_networks_configuration(self):
