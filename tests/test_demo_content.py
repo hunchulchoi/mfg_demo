@@ -61,5 +61,67 @@ class TestDemoContent(unittest.TestCase):
         """히어로 섹션 배경에 공장 및 연구소 실사 배경 이미지가 적용되어야 함"""
         self.assertIn("images/hero_factory_lab_bg.jpg", self.html_text)
 
+    def test_supanova_redesign_standards(self):
+        """Supanova Redesign 엔진 표준 (Pretendard 폰트, keep-all 줄바꿈, 마키 롤링 등) 준수 여부"""
+        self.assertIn("Pretendard", self.html_text)
+        self.assertIn("keep-all", self.html_text)
+        self.assertIn("marquee", self.html_text)
+
+    def test_semantic_html_and_accessibility(self):
+        """시맨틱 마크업 (<main>, h2 계층), marquee aria-hidden, prefers-reduced-motion 지원"""
+        self.assertIn("<main", self.html_text)
+        self.assertIn("</main>", self.html_text)
+        self.assertIn("<h2", self.html_text)
+        # 5대 핵심 섹션 h2 계층 보장
+        self.assertIn("<h2", self.html_text.split('id="company"')[1].split('</section>')[0])
+        self.assertIn("<h2", self.html_text.split('id="technology"')[1].split('</section>')[0])
+        self.assertIn("<h2", self.html_text.split('id="products"')[1].split('</section>')[0])
+        self.assertIn("<h2", self.html_text.split('id="oem"')[1].split('</section>')[0])
+        self.assertIn("<h2", self.html_text.split('id="contact"')[1].split('</section>')[0])
+        self.assertIn('aria-hidden="true"', self.html_text)
+        self.assertIn("prefers-reduced-motion", self.html_text)
+        self.assertIn("mask-linear", self.html_text)
+
+    def test_form_elements_and_file_upload(self):
+        """견적 폼에 name, id, label for 바인딩 및 실제 file input 존재 여부"""
+        self.assertIn('<input type="file"', self.html_text)
+        self.assertIn('name="company"', self.html_text)
+        self.assertIn('name="contact_person"', self.html_text)
+        self.assertIn('name="phone"', self.html_text)
+        self.assertIn('id="file_attachment"', self.html_text)
+        self.assertIn('for="company_name"', self.html_text)
+        self.assertIn('for="contact_person"', self.html_text)
+        self.assertIn('for="contact_phone"', self.html_text)
+        self.assertIn('for="file_attachment"', self.html_text)
+
+    def test_bento_grid_and_mobile_nav(self):
+        """Bento Grid 비대칭 컬럼, 모바일 1열 반응형 지표 및 모바일 햄버거 메뉴 지원"""
+        self.assertIn("lg:col-span-7", self.html_text)
+        self.assertIn("lg:col-span-5", self.html_text)
+        self.assertIn("grid-cols-1 sm:grid-cols-3", self.html_text)
+        self.assertIn("mobile-menu-btn", self.html_text)
+        self.assertIn("mobile-menu", self.html_text)
+
+    def test_catalog_pdf_one_click_buttons(self):
+        """카탈로그 주요 제품군에 1-클릭 PDF 사양서 다운로드 버튼 제공 및 'PDF는 준비 중입니다' 알림 검증"""
+        self.assertIn('PDF 카탈로그', self.html_text)
+        self.assertIn('HMB-300I 제품 카탈로그 PDF 다운로드', self.html_text)
+        self.assertIn('HMB-100S 제품 카탈로그 PDF 다운로드', self.html_text)
+        self.assertIn('HMB-500X 제품 사양서 PDF 다운로드', self.html_text)
+        self.assertIn('BLDC 모터 카탈로그 PDF 다운로드', self.html_text)
+        self.assertIn('철구조물 가공 사양서 PDF 다운로드', self.html_text)
+        self.assertIn("PDF는 준비 중입니다.", self.html_text)
+
+    def test_scroll_title_effect_and_vivid_hero_bg(self):
+        """히어로 배경의 선명도 강화 및 스크롤 시 섹션 제목 인터랙션 효과(scroll-reveal-title) 검증"""
+        self.assertIn("scroll-reveal-title", self.html_text)
+        self.assertIn("IntersectionObserver", self.html_text)
+        self.assertIn("contrast-", self.html_text)
+
 if __name__ == "__main__":
     unittest.main()
+
+
+
+
+
