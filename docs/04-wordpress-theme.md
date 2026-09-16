@@ -18,6 +18,7 @@ wordpress/wp-content/themes/hanmac-tech/
 ├── header.php                 # 데모 배너 + 인증 마키 + GNB + 모바일 드로어
 ├── footer.php                 # 회사 정보 푸터
 ├── inc/
+│   ├── helpers.php            # 스펙 파서/이미지 폴백/accent·badge 컬러 맵
 │   ├── cpt.php                # hmt_product / hmt_patent / hmt_inquiry CPT + 메타박스
 │   ├── seed.php               # 테마 활성화 시 데모 시드 (제품 5, 특허 7, 전면 페이지 설정)
 │   └── form-handler.php       # admin-post 견적 폼 처리 (nonce → CPT 저장 → 메일 → 리다이렉트)
@@ -38,13 +39,14 @@ wordpress/wp-content/themes/hanmac-tech/
 
 | CPT | 관리자 메뉴 | 메타 필드 |
 | :--- | :--- | :--- |
-| `hmt_product` | 제품 관리 | model, tagline, badge, cta_label, pdf_label, layout(flagship/secondary/card), accent(sky/teal/amber), spec_lines(`라벨\|값` 줄 단위) |
+| `hmt_product` | 제품 관리 | model, tagline, badge, badge_tone(sky/teal/emerald/amber), ribbon(flagship 우상단 리본), cta_label, pdf_label, pdf_url(카탈로그 링크), layout(flagship/secondary/card/text), accent(sky/teal/amber), spec_lines(`라벨\|값` 줄 단위) |
 | `hmt_patent` | 특허/인증 관리 | reg_no(등록번호), applied_models(적용 모델) |
 | `hmt_inquiry` | 견적 문의 | product_type, environment, capacity, company, contact_person, phone, message, file |
 
-* 제품 카드 레이아웃은 `hmt_layout` 메타로 벤토 그리드 내 위치/형태 결정
+* 제품 카드 레이아웃은 `hmt_layout` 메타로 벤토 그리드 내 위치/형태 결정 (flagship 7열 / secondary 5열 / card 4열 이미지 / text 4열 텍스트)
+* `hmt_pdf_url`에 미디어 라이브러리 PDF 주소 입력 시 다운로드 링크 활성화, 미입력 시 "PDF는 준비 중입니다" 알림
 * 대표이미지(썸네일) → 카드 상단 사진, 미지정 시 accent 컬러별 기본 이미지 폴백
-* 견적 폼: `admin_post_hmt_quote` 핸들러 → nonce 검증 → `hmt_inquiry` 비공개 글 저장 → 관리자 메일 → `#contact` 리다이렉트(성공/실패 배너)
+* 견적 폼: `admin_post_hmt_quote` 핸들러 → nonce + IP당 시간 5회 레이트리밋 + 30MB 업로드 제한 → `hmt_inquiry` 비공개 글 저장 → 첨부는 inquiry의 미디어 attachment로 보관 → 관리자 메일 → `#contact` 리다이렉트(성공/실패/레이트리밋 배너)
 
 ## 4. 데모 프리뷰와의 패리티
 
@@ -62,8 +64,8 @@ wordpress/wp-content/themes/hanmac-tech/
 
 ## 6. 테스트
 
-* `tests/test_wordpress_theme.py` — 14건: 테마 헤더/필수파일/enqueue/CPT/시드/템플릿파트/폼핸들러/데모 패리티/JS/이미지
-* 기존 `test_demo_content.py` 17건 포함 전체 31건 통과
+* `tests/test_wordpress_theme.py` — 19건: 테마 헤더/필수파일/enqueue/CPT/시드/템플릿파트/폼핸들러/데모 패리티/JS/이미지 + 리뷰 회귀(helpers 분리, pdf_url, 폼 보안, capability/화이트리스트, flagship 배지)
+* 기존 `test_demo_content.py` 17건 포함 전체 36건 통과
 
 ## 7. 한계 및 후속 과제
 
