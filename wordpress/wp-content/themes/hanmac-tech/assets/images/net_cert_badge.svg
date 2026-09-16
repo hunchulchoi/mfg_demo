@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="NeT 신기술인증">
+  <defs>
+    <radialGradient id="netFill" cx="46%" cy="38%" r="62%">
+      <stop offset="0%" stop-color="#2EC4A8"/>
+      <stop offset="55%" stop-color="#1488A8"/>
+      <stop offset="100%" stop-color="#0A4D8C"/>
+    </radialGradient>
+    <linearGradient id="netRim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F0E6C8"/>
+      <stop offset="45%" stop-color="#C9B37A"/>
+      <stop offset="100%" stop-color="#8A7340"/>
+    </linearGradient>
+    <filter id="soft" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#0A4D8C" flood-opacity="0.28"/>
+    </filter>
+    <!-- Shield path -->
+    <path id="shield" d="M256 36
+      C360 36 424 72 424 72
+      L424 250
+      C424 340 340 400 256 468
+      C172 400 88 340 88 250
+      L88 72
+      C88 72 152 36 256 36 Z"/>
+  </defs>
+
+  <g filter="url(#soft)">
+    <use href="#shield" fill="url(#netRim)"/>
+    <use href="#shield" transform="translate(256 256) scale(0.93) translate(-256 -256)" fill="url(#netFill)"/>
+    <use href="#shield" transform="translate(256 256) scale(0.84) translate(-256 -256)" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="4"/>
+  </g>
+
+  <!-- abstract tech leaf -->
+  <g transform="translate(256 118)" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round">
+    <ellipse cx="0" cy="4" rx="28" ry="22" opacity="0.95"/>
+    <path d="M0 -12 V22 M-16 2 L16 8" opacity="0.9"/>
+  </g>
+
+  <text x="256" y="248" text-anchor="middle" font-family="Arial Black, Helvetica Neue, Arial, sans-serif" font-size="92" font-weight="800" fill="#FFFFFF">NeT</text>
+  <text x="256" y="310" text-anchor="middle" font-family="Apple SD Gothic Neo, Malgun Gothic, NanumGothic, sans-serif" font-size="34" font-weight="600" fill="#E6FFF5">신기술인증</text>
+  <text x="256" y="380" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" letter-spacing="3" fill="#FFFFFF" fill-opacity="0.45">DEMO</text>
+</svg>

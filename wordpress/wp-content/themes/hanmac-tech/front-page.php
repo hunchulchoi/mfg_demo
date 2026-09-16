@@ -16,6 +16,7 @@ get_header();
 	get_template_part( 'template-parts/products' );
 	get_template_part( 'template-parts/oem' );
 	get_template_part( 'template-parts/contact' );
+	get_template_part( 'template-parts/cert-popup' );
 	?>
 </main>
 <?php

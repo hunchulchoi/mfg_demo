@@ -172,6 +172,25 @@ class TestWordPressTheme(unittest.TestCase):
         self.assertIn("hmt_badge_tone", tpl)
         self.assertIn("'text' === $layout", tpl)
 
+    def test_cert_popup_layer(self):
+        """NeT/NeP 인증 레이어 팝업: 템플릿 파트, front-page 포함, 닫기/오늘하루보지않기 JS"""
+        tpl = self._read("template-parts/cert-popup.php")
+        self.assertIn("cert-popup", tpl)
+        self.assertIn("NeT", tpl)
+        self.assertIn("NeP", tpl)
+        self.assertIn("신기술인증", tpl)
+        self.assertIn("신제품인증", tpl)
+        self.assertIn("하이브리드자석보일러", tpl.replace(" ", ""))
+        self.assertIn("cert_popup_close", tpl)
+        self.assertIn("오늘 하루 보지 않기", tpl)
+        fp = self._read("front-page.php")
+        self.assertIn("cert-popup", fp)
+        js = self._read("assets/js/main.js")
+        self.assertIn("cert-popup", js)
+        self.assertIn("localStorage", js)
+        for img in ["net_cert_badge.png", "nep_cert_badge.png"]:
+            self.assertTrue((self.theme / "assets" / "images" / img).exists(), img)
+
     def test_images_copied(self):
         """테마 assets/images에 데모 이미지 4종 복사"""
         for img in ["hero_factory_lab_bg.jpg", "hybrid_boiler_hero.jpg",

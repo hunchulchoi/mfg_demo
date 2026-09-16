@@ -62,6 +62,40 @@
     initScrollReveal();
   }
 
+  // Certification layer popup — show once, honor "오늘 하루 보지 않기"
+  var certPopup = document.getElementById('cert-popup');
+  if (certPopup) {
+    var DISMISS_KEY = 'hmt_cert_dismissed';
+    var dismissed = false;
+    try {
+      dismissed = localStorage.getItem(DISMISS_KEY) === new Date().toDateString();
+    } catch (e) { /* storage unavailable → show */ }
+
+    if (!dismissed) {
+      certPopup.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    var closePopup = function () {
+      var hideToday = document.getElementById('cert_popup_hide_today');
+      if (hideToday && hideToday.checked) {
+        try {
+          localStorage.setItem(DISMISS_KEY, new Date().toDateString());
+        } catch (e) { /* ignore */ }
+      }
+      certPopup.classList.add('hidden');
+      document.body.style.overflow = '';
+    };
+
+    ['cert_popup_close', 'cert_popup_close_btn', 'cert-popup-backdrop'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.addEventListener('click', closePopup);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !certPopup.classList.contains('hidden')) closePopup();
+    });
+  }
+
   // Quote form: file upload status label
   var fileInput = document.getElementById('file_attachment');
   if (fileInput) {
