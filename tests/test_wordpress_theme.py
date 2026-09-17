@@ -149,6 +149,11 @@ class TestWordPressTheme(unittest.TestCase):
         # 언어 스위처 국기 이모지
         for flag in ["\U0001f1f0\U0001f1f7", "\U0001f1fa\U0001f1f8", "\U0001f1e8\U0001f1f3", "\U0001f1ef\U0001f1f5"]:
             self.assertIn(flag, hdr)
+        # word-break: keep-all은 한국어 전용 — CJK(일/중)는 문자 단위 줄바꿈 필요
+        css = self._read("assets/css/theme.css")
+        self.assertIn('html[lang^="ko"]', css)
+        import re
+        self.assertIsNone(re.search(r"^body\s*\{[^}]*word-break:\s*keep-all", css, re.M))
         # 템플릿에 hmt_t 사용
         tpl = "".join(p.read_text() for p in (self.theme / "template-parts").glob("*.php"))
         self.assertGreater(tpl.count("hmt_t("), 50)

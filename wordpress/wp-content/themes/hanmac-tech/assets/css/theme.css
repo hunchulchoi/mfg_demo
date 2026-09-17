@@ -1,5 +1,11 @@
+html {
+  overflow-x: clip;
+}
 body {
   font-family: "Pretendard Variable", Pretendard, sans-serif;
+  overflow-x: clip;
+}
+html[lang^="ko"] body {
   word-break: keep-all;
 }
 h1, h2, h3, h4, .text-balance {
