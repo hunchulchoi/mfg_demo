@@ -146,6 +146,9 @@ class TestWordPressTheme(unittest.TestCase):
         hdr = self._read("header.php")
         self.assertIn("hmt_lang_url", hdr)
         self.assertIn("日本語", hdr)
+        # 언어 스위처 국기 이모지
+        for flag in ["\U0001f1f0\U0001f1f7", "\U0001f1fa\U0001f1f8", "\U0001f1e8\U0001f1f3", "\U0001f1ef\U0001f1f5"]:
+            self.assertIn(flag, hdr)
         # 템플릿에 hmt_t 사용
         tpl = "".join(p.read_text() for p in (self.theme / "template-parts").glob("*.php"))
         self.assertGreater(tpl.count("hmt_t("), 50)

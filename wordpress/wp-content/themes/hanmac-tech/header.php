@@ -78,7 +78,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<div class="flex items-center space-x-3">
 				<nav class="hidden md:flex items-center space-x-1.5 text-[11px] font-bold font-mono text-slate-500" aria-label="언어 선택">
 					<?php
-					$hmt_lang_labels = array( 'ko' => 'KO', 'en' => 'EN', 'zh' => '中文', 'ja' => '日本語' );
+					$hmt_lang_labels = array( 'ko' => '🇰🇷 KO', 'en' => '🇺🇸 EN', 'zh' => '🇨🇳 中文', 'ja' => '🇯🇵 日本語' );
 					foreach ( $hmt_lang_labels as $hmt_code => $hmt_label ) :
 						$hmt_active = ( hmt_lang() === $hmt_code );
 						?>
