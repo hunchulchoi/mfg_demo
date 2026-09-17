@@ -93,7 +93,15 @@ wordpress/wp-content/themes/hanmac-tech/
 * GNB: `lg`(1024px) 이상에서만 데스크톱 내비 노출 — 768~1024px은 햄버거 드로어 (중간 화면 겹침 방지)
 * 스크롤 제목 리빌: blur+slide-up+자간 settle + 내부 줄 스태거, `prefers-reduced-motion` 대응
 
-## 9. 한계 및 후속 과제
+## 9. 다국어 (i18n)
+
+* `inc/i18n.php` — `hmt_t(한글키)` 딕셔너리 방식 (ko/en/zh/ja, 약 120키)
+* 언어 결정: `?lang=` → `hmt_lang` 쿠키(30일) → Accept-Language → ko
+* 헤더 스위처: 데스크톱 GNB 우측 + 모바일 드로어 하단
+* `<html lang>` 자동 변경, 시드 CPT 컨텐츠(제품명/태그라인/스펙라벨/특허명)도 딕셔너리로 번역
+* 신규 한글 문자열 추가 시 `hmt_i18n_dict()`에 4개국어 항목 추가 필요
+
+## 10. 한계 및 후속 과제
 
 * Tailwind CDN은 데모용 — 운영 전환 시 사전 컴파일 또는 Kadence 블록 스타일로 대체 권장
 * 파일 첨부는 `wp_handle_upload` 로컬 저장 — 운영 시 Fluent Forms 연동 또는 스토리지 분리 검토
