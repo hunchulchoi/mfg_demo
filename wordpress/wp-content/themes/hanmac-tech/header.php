@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-amber-200/80 text-amber-950 border border-amber-300">
 				<i class="fa-solid fa-triangle-exclamation mr-1 text-amber-700"></i> DEMO PREVIEW
 			</span>
-			<span>본 화면은 웹사이트 구조 및 UX 검토를 위한 <strong>데모용 페이지</strong>입니다. 표시된 기업명, 제품 스펙, 특허 번호, 납품 실적은 실제 데이터가 아닌 <strong>가상의 데이터</strong>입니다.</span>
+			<span><?php echo hmt_t( 'demo_banner' ); ?></span>
 		</div>
 	</aside>
 
@@ -36,11 +36,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 				<div class="animate-marquee flex items-center space-x-12 text-slate-600 text-xs font-medium">
 					<?php for ( $hmt_loop = 0; $hmt_loop < 2; $hmt_loop++ ) : ?>
 					<div <?php echo $hmt_loop ? 'aria-hidden="true"' : ''; ?> class="flex items-center space-x-12 shrink-0">
-						<span class="flex items-center text-amber-800 font-bold whitespace-nowrap"><i class="fa-solid fa-award mr-2 text-amber-600"></i> 현대엔지니어링 1차 협력사 (HEC-V-94021)</span>
-						<span class="flex items-center text-sky-800 font-semibold whitespace-nowrap"><i class="fa-solid fa-certificate mr-2 text-sky-600"></i> 화성시 지정 뿌리기업</span>
-						<span class="flex items-center text-emerald-800 font-semibold whitespace-nowrap"><i class="fa-solid fa-microscope mr-2 text-emerald-600"></i> 기업부설연구소 보유 (제2019114282호)</span>
-						<span class="flex items-center text-slate-700 font-semibold whitespace-nowrap"><i class="fa-solid fa-shield-halved mr-2 text-slate-500"></i> ISO 9001:2015 품질인증</span>
-						<span class="flex items-center text-indigo-800 font-semibold whitespace-nowrap"><i class="fa-solid fa-lightbulb mr-2 text-indigo-600"></i> 기술특허 7건 공식 등록</span>
+						<span class="flex items-center text-amber-800 font-bold whitespace-nowrap"><i class="fa-solid fa-award mr-2 text-amber-600"></i><?php echo hmt_t( 'marquee_hec' ); ?></span>
+						<span class="flex items-center text-sky-800 font-semibold whitespace-nowrap"><i class="fa-solid fa-certificate mr-2 text-sky-600"></i><?php echo hmt_t( 'marquee_root' ); ?></span>
+						<span class="flex items-center text-emerald-800 font-semibold whitespace-nowrap"><i class="fa-solid fa-microscope mr-2 text-emerald-600"></i><?php echo hmt_t( 'marquee_lab' ); ?></span>
+						<span class="flex items-center text-slate-700 font-semibold whitespace-nowrap"><i class="fa-solid fa-shield-halved mr-2 text-slate-500"></i><?php echo hmt_t( 'marquee_iso' ); ?></span>
+						<span class="flex items-center text-indigo-800 font-semibold whitespace-nowrap"><i class="fa-solid fa-lightbulb mr-2 text-indigo-600"></i><?php echo hmt_t( 'marquee_patents' ); ?></span>
 					</div>
 					<?php endfor; ?>
 				</div>
@@ -48,7 +48,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<div class="hidden lg:flex items-center space-x-3 text-slate-600 text-xs shrink-0 ml-6 pl-6 border-l border-slate-200">
 				<span class="font-medium text-slate-700 tabular-nums"><i class="fa-solid fa-phone mr-1 text-slate-400"></i> 031-0000-0000</span>
 				<span class="text-slate-300">|</span>
-				<a href="#contact" class="text-sky-600 hover:text-sky-700 font-semibold transition">온라인 견적 <i class="fa-solid fa-arrow-right text-[10px]"></i></a>
+				<a href="#contact" class="text-sky-600 hover:text-sky-700 font-semibold transition"><?php echo hmt_t( 'online_quote' ); ?> <i class="fa-solid fa-arrow-right text-[10px]"></i></a>
 			</div>
 		</div>
 	</div>
@@ -69,15 +69,24 @@ if ( ! defined( 'ABSPATH' ) ) {
 			</a>
 
 			<nav class="hidden lg:flex items-center space-x-8 text-sm font-semibold text-slate-600" aria-label="주 메뉴">
-				<a href="#company" class="hover:text-sky-600 transition spring-btn">회사소개</a>
-				<a href="#technology" class="hover:text-sky-600 transition spring-btn">보유기술·특허</a>
-				<a href="#products" class="hover:text-sky-600 transition spring-btn">제품 카탈로그</a>
-				<a href="#oem" class="hover:text-sky-600 transition spring-btn">철구조물 OEM</a>
+				<a href="#company" class="hover:text-sky-600 transition spring-btn"><?php echo hmt_t( 'nav_company' ); ?></a>
+				<a href="#technology" class="hover:text-sky-600 transition spring-btn"><?php echo hmt_t( 'nav_technology' ); ?></a>
+				<a href="#products" class="hover:text-sky-600 transition spring-btn"><?php echo hmt_t( 'nav_products' ); ?></a>
+				<a href="#oem" class="hover:text-sky-600 transition spring-btn"><?php echo hmt_t( 'nav_oem' ); ?></a>
 			</nav>
 
 			<div class="flex items-center space-x-3">
+				<nav class="hidden md:flex items-center space-x-1.5 text-[11px] font-bold font-mono text-slate-500" aria-label="언어 선택">
+					<?php
+					$hmt_lang_labels = array( 'ko' => 'KO', 'en' => 'EN', 'zh' => '中文', 'ja' => '日本語' );
+					foreach ( $hmt_lang_labels as $hmt_code => $hmt_label ) :
+						$hmt_active = ( hmt_lang() === $hmt_code );
+						?>
+						<a href="<?php echo hmt_lang_url( $hmt_code ); ?>" class="px-1.5 py-1 rounded transition <?php echo $hmt_active ? 'text-sky-700 bg-sky-50 border border-sky-200' : 'hover:text-sky-600'; ?>" <?php echo $hmt_active ? 'aria-current="true"' : ''; ?>><?php echo esc_html( $hmt_label ); ?></a>
+					<?php endforeach; ?>
+				</nav>
 				<a href="#contact" class="hidden sm:inline-flex items-center px-5 py-2.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-sm font-bold shadow-md shadow-sky-600/20 spring-btn">
-					<i class="fa-solid fa-file-signature mr-1.5"></i> 견적 / 도면 문의
+					<i class="fa-solid fa-file-signature mr-1.5"></i> <?php echo hmt_t( 'nav_quote' ); ?>
 				</a>
 				<button id="mobile-menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false" class="lg:hidden p-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition spring-btn">
 					<i class="fa-solid fa-bars text-xl"></i>
@@ -86,10 +95,18 @@ if ( ! defined( 'ABSPATH' ) ) {
 		</div>
 		<!-- Mobile Navigation Drawer -->
 		<div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-2">
-			<a href="#company" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-sky-600">회사소개</a>
-			<a href="#technology" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-sky-600">보유기술·특허</a>
-			<a href="#products" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-sky-600">제품 카탈로그</a>
-			<a href="#oem" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-sky-600">철구조물 OEM</a>
-			<a href="#contact" class="block px-3 py-2.5 text-center rounded-lg bg-sky-600 text-white font-bold text-sm shadow-sm">견적 / 도면 문의</a>
+			<a href="#company" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-sky-600"><?php echo hmt_t( 'nav_company' ); ?></a>
+			<a href="#technology" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-sky-600"><?php echo hmt_t( 'nav_technology' ); ?></a>
+			<a href="#products" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-sky-600"><?php echo hmt_t( 'nav_products' ); ?></a>
+			<a href="#oem" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-sky-600"><?php echo hmt_t( 'nav_oem' ); ?></a>
+			<a href="#contact" class="block px-3 py-2.5 text-center rounded-lg bg-sky-600 text-white font-bold text-sm shadow-sm"><?php echo hmt_t( 'nav_quote' ); ?></a>
+			<div class="flex justify-center space-x-2 pt-2 border-t border-slate-100 text-xs font-bold font-mono">
+				<?php
+				foreach ( $hmt_lang_labels as $hmt_code => $hmt_label ) :
+					$hmt_active = ( hmt_lang() === $hmt_code );
+					?>
+					<a href="<?php echo hmt_lang_url( $hmt_code ); ?>" class="px-2.5 py-1.5 rounded <?php echo $hmt_active ? 'text-sky-700 bg-sky-50 border border-sky-200' : 'text-slate-500 hover:text-sky-600'; ?>"><?php echo esc_html( $hmt_label ); ?></a>
+				<?php endforeach; ?>
+			</div>
 		</div>
 	</header>

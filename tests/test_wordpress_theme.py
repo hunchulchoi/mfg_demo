@@ -119,7 +119,7 @@ class TestWordPressTheme(unittest.TestCase):
         """데모 핵심 콘텐츠가 템플릿에 유지됨"""
         all_tpl = "".join(
             p.read_text(encoding="utf-8") for p in (self.theme / "template-parts").glob("*.php")
-        ) + self._read("header.php") + self._read("footer.php")
+        ) + self._read("header.php") + self._read("footer.php") + self._read("inc/i18n.php")
         for kw in ["현대엔지니어링 1차 협력사", "뿌리기업", "ISO 9001",
                    "031-0000-0000", "데모용 페이지", "가상의 데이터",
                    "scroll-reveal-title", "title-accent-bar", "marquee"]:
@@ -131,6 +131,24 @@ class TestWordPressTheme(unittest.TestCase):
         self.assertIn("mobile-menu-btn", js)
         self.assertIn("IntersectionObserver", js)
         self.assertIn("scroll-reveal-title", js)
+
+    def test_i18n_support(self):
+        """i18n: inc/i18n.php, hmt_t 딕셔너리 4개국어, 언어 스위처, 함수 로드"""
+        i18n = self._read("inc/i18n.php")
+        fn = self._read("functions.php")
+        self.assertIn("inc/i18n.php", fn)
+        self.assertIn("function hmt_t", i18n)
+        self.assertIn("function hmt_lang", i18n)
+        for lang in ["'ko'", "'en'", "'zh'", "'ja'"]:
+            self.assertIn(lang, i18n)
+        for key in ["nav_company", "hero_title_2", "contact_title", "cert_headline"]:
+            self.assertIn(key, i18n)
+        hdr = self._read("header.php")
+        self.assertIn("hmt_lang_url", hdr)
+        self.assertIn("日本語", hdr)
+        # 템플릿에 hmt_t 사용
+        tpl = "".join(p.read_text() for p in (self.theme / "template-parts").glob("*.php"))
+        self.assertGreater(tpl.count("hmt_t("), 50)
 
     def test_gnb_breakpoint_lg(self):
         """중간 화면(768~1024px)에서 GNB 깨짐 방지 — 데스크톱 내비는 lg부터"""
@@ -184,13 +202,13 @@ class TestWordPressTheme(unittest.TestCase):
 
     def test_cert_popup_layer(self):
         """NeT/NeP 인증 레이어 팝업: 템플릿 파트, front-page 포함, 닫기/오늘하루보지않기 JS"""
-        tpl = self._read("template-parts/cert-popup.php")
+        tpl = self._read("template-parts/cert-popup.php") + self._read("inc/i18n.php")
         self.assertIn("cert-popup", tpl)
         self.assertIn("NeT", tpl)
         self.assertIn("NeP", tpl)
         self.assertIn("신기술지정", tpl)
         self.assertIn("신제품지정", tpl)
-        self.assertIn("하이브리드자석보일러", tpl.replace(" ", ""))
+        self.assertIn("하이브리드자석보일러", (tpl + self._read("inc/i18n.php")).replace(" ", ""))
         self.assertIn("cert_popup_close", tpl)
         self.assertIn("오늘 하루 보지 않기", tpl)
         fp = self._read("front-page.php")

@@ -12,6 +12,7 @@ define( 'HMT_DIR', get_stylesheet_directory() );
 define( 'HMT_URI', get_stylesheet_directory_uri() );
 
 require_once HMT_DIR . '/inc/helpers.php';
+require_once HMT_DIR . '/inc/i18n.php';
 require_once HMT_DIR . '/inc/cpt.php';
 require_once HMT_DIR . '/inc/seed.php';
 require_once HMT_DIR . '/inc/form-handler.php';
