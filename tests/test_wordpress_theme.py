@@ -36,6 +36,9 @@ class TestWordPressTheme(unittest.TestCase):
         self.assertIn("font-awesome", fn)
         self.assertIn("main.js", fn)
         self.assertIn("wp_head", self._read("header.php"))
+        hdr = self._read("header.php")
+        self.assertIn('rel="icon"', hdr)
+        self.assertTrue((self.theme / "assets" / "images" / "favicon.svg").exists())
         self.assertIn("wp_footer", self._read("footer.php"))
 
     def test_cpt_registration(self):

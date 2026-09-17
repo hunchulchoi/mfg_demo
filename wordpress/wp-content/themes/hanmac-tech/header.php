@@ -10,6 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 <head>
 	<meta charset="<?php bloginfo( 'charset' ); ?>" />
 	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<link rel="icon" type="image/svg+xml" href="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/images/favicon.svg' ); ?>" />
 	<?php wp_head(); ?>
 </head>
 <body <?php body_class( 'bg-slate-50 text-slate-800 antialiased selection:bg-sky-500 selection:text-white' ); ?>>
