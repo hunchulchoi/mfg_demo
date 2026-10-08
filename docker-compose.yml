@@ -2,7 +2,10 @@ name: mfg-demo
 
 services:
   wordpress:
-    image: wordpress:7.1-php8.3-apache
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: mfg-demo-wp:latest
     container_name: mfg_demo_wp
     restart: "no"
     healthcheck:
@@ -45,7 +48,6 @@ services:
         define('FS_METHOD', 'direct');
     volumes:
       - wp_data:/var/www/html
-      - ./wordpress/wp-content/themes/hanmac-tech:/var/www/html/wp-content/themes/hanmac-tech
 
   cli:
     image: wordpress:cli-php8.3
@@ -62,7 +64,6 @@ services:
       WORDPRESS_DB_PASSWORD: "${DB_PASSWORD}"
     volumes:
       - wp_data:/var/www/html
-      - ./wordpress/wp-content/themes/hanmac-tech:/var/www/html/wp-content/themes/hanmac-tech
     profiles:
       - tools
 

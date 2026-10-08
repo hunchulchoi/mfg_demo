@@ -1,0 +1,9 @@
+# Local dev only — Portainer reads docker-compose.yml only.
+# Live-mount the theme for editing without rebuilding the image.
+services:
+  wordpress:
+    volumes:
+      - ./wordpress/wp-content/themes/hanmac-tech:/var/www/html/wp-content/themes/hanmac-tech
+  cli:
+    volumes:
+      - ./wordpress/wp-content/themes/hanmac-tech:/var/www/html/wp-content/themes/hanmac-tech

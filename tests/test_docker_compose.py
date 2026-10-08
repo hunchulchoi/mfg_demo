@@ -12,9 +12,10 @@ class TestDockerCompose(unittest.TestCase):
         self.text = COMPOSE.read_text(encoding="utf-8")
 
     def test_services_defined(self):
-        """wordpress 서비스 정의(7.1 버전) 및 외부 공통 MariaDB 사용 (자체 db 컨테이너 없음)"""
+        """wordpress 서비스 정의(커스텀 이미지 빌드, 베이스 wordpress:7.1) 및 외부 공통 MariaDB 사용 (자체 db 컨테이너 없음)"""
         self.assertIn("wordpress:", self.text)
-        self.assertRegex(self.text, r"image:\s*wordpress:7\.1")
+        dockerfile = (ROOT / "Dockerfile").read_text(encoding="utf-8")
+        self.assertRegex(dockerfile, r"FROM\s+wordpress:7\.1")
         self.assertNotIn("\n  db:\n", self.text, "Shared MariaDB must be used, no local db service")
 
     def test_networks_configuration(self):
@@ -57,10 +58,11 @@ class TestDockerCompose(unittest.TestCase):
         self.assertIn("WORDPRESS_CONFIG_EXTRA", self.text)
 
     def test_theme_volume_mount(self):
-        """테마 디렉토리 마운트 및 wp_data 영속 볼륨 선언"""
-        self.assertIn("./wordpress/wp-content/themes/hanmac-tech", self.text)
-        self.assertIn("/var/www/html/wp-content/themes/hanmac-tech", self.text)
+        """wp_data 영속 볼륨 선언. 테마는 이미지에 베이크되며 라이브 마운트는
+        로컬 전용 docker-compose.override.yml에만 존재 (Portainer 상대경로 마운트 불가)"""
         self.assertIn("wp_data:", self.text)
+        override = (ROOT / "docker-compose.override.yml").read_text(encoding="utf-8")
+        self.assertIn("./wordpress/wp-content/themes/hanmac-tech", override)
 
 
 if __name__ == "__main__":
