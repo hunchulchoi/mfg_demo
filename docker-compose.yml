@@ -5,7 +5,6 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    image: mfg-demo-wp:latest
     container_name: mfg_demo_wp
     restart: "no"
     healthcheck:

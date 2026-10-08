@@ -36,9 +36,11 @@ class TestDeployImage(unittest.TestCase):
         self.assertIn("docker-entrypoint.sh", text)
 
     def test_compose_builds_image(self):
-        """wordpress 서비스가 build + image 지시자를 사용"""
+        """wordpress 서비스가 build 지시자를 사용하되 pullable image 이름은 지정하지 않음.
+        image 이름을 지정하면 compose pull이 레지스트리를 조회하다 실패해 배포가 중단됨
+        (wp-motion과 동일하게 build-only 서비스여야 Portainer 재배포가 동작)"""
         self.assertIn("build:", self.compose)
-        self.assertRegex(self.compose, r"image:\s*mfg-demo-wp")
+        self.assertNotIn("mfg-demo-wp", self.compose)
 
     def test_no_relative_theme_bind_mount(self):
         """배포 compose에 호스트 상대경로 테마 bind mount가 없어야 함"""
