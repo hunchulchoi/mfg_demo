@@ -131,3 +131,11 @@ Portainer에서 Stack 생성 시 아래 변수들을 등록합니다:
 | `TRAEFIK_HOST` | `mfg-demo.devfor.link` | Traefik 호스트 라우팅 규칙 |
 | `TRAEFIK_NETWORK` | `traefik_default` | Traefik 외부 네트워크명 |
 | `MARIADB_NETWORK` | `mariadb_default` | MariaDB 외부 네트워크명 |
+
+---
+
+## 5. Cloudflare Tunnel 및 CD 파이프라인
+
+외부 노출은 Cloudflare Tunnel(`mfg-demo.devfor.link` → `https://localhost:443` → Traefik)을 통해 이루어지며,
+`git push origin vX.Y.Z` 태그 push가 Forgejo webhook → Portainer stack webhook을 통해 자동 재배포를 트리거합니다.
+상세는 [06-deploy-cloudflared-cd.md](./06-deploy-cloudflared-cd.md) 참조.
