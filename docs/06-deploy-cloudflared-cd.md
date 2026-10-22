@@ -16,7 +16,7 @@
                         ▼
                   [Sablier] — 유휴 시 stop / 요청 시 wakeup
                         ▼
-                  [mfg_demo_wp (wordpress:7.1-php8.3-apache)]
+                  [mfg_demo_wp (wordpress:7.1-php8.4-apache)]
                         │ mariadb_default 네트워크
                         ▼
                   [공용 MariaDB 11.4 — DB `mfg_demo`]
@@ -52,7 +52,7 @@ Portainer Git 스택의 상대경로 bind mount는 **Portainer 컨테이너 내�
 dockerd가 호스트에 빈 디렉토리를 생성·마운트한다. 활성 테마(hanmac-tech, 부모 kadence)가
 빈 디렉토리가 되어 흰 화면(WSOD)이 발생했다. wp-motion과 동일하게 테마를 이미지에 베이크한다.
 
-- `Dockerfile` — `wordpress:7.1-php8.3-apache` 베이스. wp-cli 바이너리 복사,
+- `Dockerfile` — `wordpress:7.1-php8.4-apache` 베이스. wp-cli 바이너리 복사,
   kadence 부모 테마 다운로드(`KADENCE_VERSION` ARG, 현재 1.5.2),
   `wordpress/wp-content/themes/hanmac-tech` → `/usr/src/wordpress/wp-content/themes/`에 베이크.
 - `docker/theme-init.sh` — ENTRYPOINT. 컨테이너 시작마다 베이크된 테마를

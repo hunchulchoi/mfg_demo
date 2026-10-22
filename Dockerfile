@@ -1,6 +1,6 @@
-FROM wordpress:cli-php8.3 AS wpcli
+FROM wordpress:cli-php8.4 AS wpcli
 
-FROM wordpress:7.1-php8.3-apache
+FROM wordpress:7.1-php8.4-apache
 COPY --from=wpcli /usr/local/bin/wp /usr/local/bin/wp
 
 ARG KADENCE_VERSION=1.5.2

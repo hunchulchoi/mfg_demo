@@ -21,7 +21,7 @@
           │
           ▼
    [ WordPress 컨테이너 (mfg_demo_wp) ]
-   - Image: wordpress:7.1-php8.3-apache
+   - Image: wordpress:7.1-php8.4-apache
    - Volumes: wp_data (core), ./wordpress/wp-content/themes/hanmac-tech (theme)
           │ (TCP :3306 / mariadb_default)
           ▼
